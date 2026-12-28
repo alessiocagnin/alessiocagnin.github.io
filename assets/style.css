@@ -279,6 +279,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   color: var(--ink);
   transition: background-color .7s, color .7s;
 }
+.closing h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
 .intercom {
   --ink: #1d2226;
   justify-self: center;
@@ -320,6 +321,38 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 .bell:active::after { transform: scale(.85); }
 .bell.mine { background: var(--lamp); }
 
+/* Easter eggs */
+.copy .eggs { margin-top: 2.25rem; }
+.eggs p { min-height: 3.2em; }
+.egg-windows { display: grid; grid-template-columns: repeat(5, 2.75rem); gap: .6rem; width: max-content; margin: .75rem 0; padding: .9rem; border-top: .6rem solid var(--trim); background: var(--wall); }
+.egg-windows button {
+  height: 2.75rem;
+  padding: 0;
+  border: 3px solid var(--shutter);
+  background: linear-gradient(var(--shutter), var(--shutter)) center / 3px 100% no-repeat, #123246;
+}
+.egg-windows button:hover { background-color: #2b5f79; }
+.egg-windows button.on { background-color: var(--lamp); }
+.egg-toast {
+  position: fixed;
+  z-index: 11;
+  top: 1rem;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: .75rem 1.25rem;
+  border-radius: .5rem;
+  background: #1d2226;
+  color: var(--lamp);
+  font-weight: 700;
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -1rem);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.egg-toast.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
 /* Lift */
 .lift {
   --ink: var(--lamp);
@@ -358,7 +391,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 .lift svg { width: .8rem; fill: currentColor; }
 .lift .lift-up, .lift .lift-down { border-color: transparent; }
 .lift .lift-alarm { border-color: #e2553f; color: #ff8c78; }
-.lift-display { width: 100%; padding: .45rem 0; border-radius: .35rem; background: #07090a; color: var(--lamp); font: 900 1.35rem/1 var(--display); text-align: center; }
+.lift-display { cursor: pointer; width: 100%; padding: .45rem 0; border-radius: .35rem; background: #07090a; color: var(--lamp); font: 900 1.35rem/1 var(--display); text-align: center; }
 .lift a::after, .lift-say {
   position: absolute;
   right: calc(100% + .9rem);
@@ -403,7 +436,8 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 /* Phones and very short windows: just up, floor and down. */
 @media (max-width: 800px), (max-height: 580px) {
   .lift { top: auto; right: .75rem; bottom: .75rem; grid-auto-flow: column; align-items: center; transform: none; }
-  .lift ol, .lift .lift-alarm { display: none; }
+  .lift ol { display: none; }
+  .lift-alarm { order: 3; }
   .lift button { width: 2.75rem; height: 2.75rem; }
   .lift-display { order: 1; min-width: 2.25rem; }
   .lift-up { order: 0; }

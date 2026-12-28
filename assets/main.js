@@ -3,6 +3,67 @@ const $ = (selector) => document.querySelector(selector);
 const texts = JSON.parse($('#texts').textContent);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Easter eggs: each one found lights a window at the bottom of the page. Saved in this browser only.
+const eggIds = Object.keys(texts.eggs.list);
+const eggStore = 'easter-eggs';
+let foundEggs = new Set();
+try {
+  foundEggs = new Set(JSON.parse(localStorage.getItem(eggStore) ?? '[]').filter((id) => eggIds.includes(id)));
+} catch {
+  // Storage unavailable: the counter still works until the page is closed.
+}
+const eggToast = document.createElement('p');
+eggToast.className = 'egg-toast';
+eggToast.setAttribute('role', 'status');
+document.body.append(eggToast);
+const eggText = $('[data-egg-text]');
+const eggWindows = eggIds.map((id, index) => {
+  const pane = document.createElement('button');
+  pane.type = 'button';
+  pane.addEventListener('click', () => {
+    const [name, hint] = texts.eggs.list[id];
+    eggText.textContent = foundEggs.has(id) ? `${name}.` : hint;
+  });
+  $('[data-egg-windows]').append(pane);
+  return { id, index, pane };
+});
+const fillEggText = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+function showEggs() {
+  const values = { n: foundEggs.size, total: eggIds.length };
+  $('[data-egg-count]').textContent = fillEggText(texts.eggs.count, values);
+  eggText.textContent = foundEggs.size === eggIds.length ? texts.eggs.done : texts.eggs.intro;
+  $('[data-egg-reset]').hidden = foundEggs.size === 0;
+  for (const { id, index, pane } of eggWindows) {
+    const found = foundEggs.has(id);
+    pane.classList.toggle('on', found);
+    pane.setAttribute('aria-label', found ? texts.eggs.list[id][0] : fillEggText(texts.eggs.closed, { i: index + 1 }));
+  }
+}
+function saveEggs() {
+  try {
+    localStorage.setItem(eggStore, JSON.stringify([...foundEggs]));
+  } catch {
+    // See above.
+  }
+  showEggs();
+}
+let eggTimer;
+function foundEgg(id) {
+  if (foundEggs.has(id)) return;
+  foundEggs.add(id);
+  saveEggs();
+  eggToast.textContent = fillEggText(texts.eggs.toast, { n: foundEggs.size, total: eggIds.length, name: texts.eggs.list[id][0] });
+  eggToast.classList.add('open');
+  clearTimeout(eggTimer);
+  eggTimer = setTimeout(() => eggToast.classList.remove('open'), 3500);
+}
+$('[data-egg-reset]').addEventListener('click', () => {
+  foundEggs.clear();
+  saveEggs();
+});
+$('[data-eggs]').hidden = false;
+showEggs();
+
 // Hero: the scene follows the time in Italy until the visitor changes it.
 const clock = $('[data-clock]');
 const sceneToggle = $('[data-toggle-scene]');
@@ -36,6 +97,7 @@ function toggleScene() {
   if (manualScene) clock.textContent = texts.clock[next === 'day' ? 'previewDay' : 'previewNight'];
   noticeUntil = 0;
   updateScene();
+  foundEgg('scene');
 }
 sceneToggle.hidden = false;
 sceneToggle.addEventListener('click', toggleScene);
@@ -56,6 +118,7 @@ for (let row = 0; row < 6; row++) {
       if (!notice) return;
       clock.textContent = texts.neighbours[notice];
       noticeUntil = Date.now() + 10_000;
+      foundEgg(notice === 'all' ? 'building' : 'neighbours');
     });
     lights.append(pane);
   }
@@ -79,6 +142,7 @@ chatInput.addEventListener('click', () => {
   if (chatStep === texts.chat.length) {
     chatInput.textContent = texts.chatEnd;
     chatInput.disabled = true;
+    foundEgg('chat');
   }
 });
 
@@ -90,6 +154,7 @@ $('[data-screen]').addEventListener('click', () => {
   $('[data-sub-a]').lang = lang;
   $('[data-sub-a]').textContent = first;
   $('[data-sub-b]').textContent = second;
+  if (subStep === texts.subs.length - 1) foundEgg('film');
 });
 
 // Duality: the echo mirrors the other dot on both axes. They can only meet in the middle.
@@ -108,7 +173,9 @@ function followPointer(event) {
   lastPointer = performance.now();
   const met = moveDots(event.clientX - box.left, event.clientY - box.top) < 44;
   arena.classList.toggle('met', met);
-  if (met) $('[data-hint]').textContent = texts.met;
+  if (!met) return;
+  $('[data-hint]').textContent = texts.met;
+  foundEgg('echo');
 }
 arena.addEventListener('pointermove', followPointer);
 arena.addEventListener('pointerdown', followPointer);
@@ -137,6 +204,7 @@ $('[data-review]').addEventListener('click', () => {
   $('[data-strength]').textContent = strength;
   $('[data-improve]').textContent = improve;
   $('[data-score]').textContent = score;
+  if (reviewStep === texts.reviews.length - 1) foundEgg('review');
 });
 
 // Workbench: peek under the sheet, or poke the redacted projects.
@@ -146,18 +214,21 @@ let veilTimer;
 veil.addEventListener('click', () => {
   $('[data-veil-text]').textContent = texts.veil[Math.min(veilStep++, texts.veil.length - 1)];
   veil.classList.add('peek');
+  foundEgg('veil');
   clearTimeout(veilTimer);
   veilTimer = setTimeout(() => veil.classList.remove('peek'), 1600);
 });
 document.querySelectorAll('[data-redacted] li').forEach((item, index) => {
   item.querySelector('button').addEventListener('click', () => {
     item.querySelector('span').textContent = texts.redacted[index];
+    foundEgg('redacted');
   });
 });
 
 let scraperStep = 0;
 $('[data-scraper]').addEventListener('click', () => {
   $('[data-scraper-text]').textContent = texts.scraper[scraperStep++ % texts.scraper.length];
+  foundEgg('scraper');
 });
 
 // Odds: probability that at least one of n ideas works, at 1% each.
@@ -168,13 +239,18 @@ function updateOdds() {
   $('[data-count]').textContent = ideas;
   $('[data-odds-note]').textContent = slider.value === slider.max ? texts.oddsEnd : '';
 }
-slider.addEventListener('input', updateOdds);
+slider.addEventListener('input', () => {
+  updateOdds();
+  if (slider.value === slider.max) foundEgg('odds');
+});
 updateOdds();
 
 // Intercom: the neighbours answer.
+const bellsRung = new Set();
 document.querySelectorAll('[data-bell]').forEach((bell, index) => {
   bell.addEventListener('click', () => {
     $('[data-intercom]').textContent = texts.bells[index];
+    if (bellsRung.add(index).size === texts.bells.length) foundEgg('intercom');
   });
 });
 
@@ -198,6 +274,12 @@ function liftSays(message) {
   clearTimeout(sayTimer);
   sayTimer = setTimeout(() => say.classList.remove('open'), 4000);
 }
+function alreadyHere() {
+  liftSays(texts.lift.here);
+  foundEgg('here');
+}
+// On phones the single floors are hidden, so the display plays the current one.
+lift.querySelector('.lift-display').addEventListener('click', alreadyHere);
 const floorName = (index) => (index === floors.length - 1 ? texts.lift.ground : String(floors.length - 1 - index));
 let currentFloor = 0;
 floors.forEach((section, index) => {
@@ -208,7 +290,7 @@ floors.forEach((section, index) => {
   link.dataset.label = section.dataset.floor;
   link.setAttribute('aria-label', section.dataset.floor);
   link.addEventListener('click', () => {
-    if (index === currentFloor) liftSays(texts.lift.here);
+    if (index === currentFloor) alreadyHere();
   });
   item.append(link);
   lift.querySelector('ol').append(item);
@@ -238,7 +320,10 @@ for (const [name, action] of [['up', () => ride(-1)], ['down', () => ride(1)]]) 
 let alarmStep = 0;
 const alarm = lift.querySelector('.lift-alarm');
 alarm.setAttribute('aria-label', texts.lift.alarm);
-alarm.addEventListener('click', () => liftSays(texts.lift.alarms[alarmStep++ % texts.lift.alarms.length]));
+alarm.addEventListener('click', () => {
+  liftSays(texts.lift.alarms[alarmStep++ % texts.lift.alarms.length]);
+  foundEgg('alarm');
+});
 document.body.append(lift);
 function updateFloor() {
   const middle = innerHeight / 2;
@@ -253,6 +338,7 @@ addEventListener('resize', updateFloor);
 const pageTitle = document.title;
 document.addEventListener('visibilitychange', () => {
   document.title = document.hidden ? texts.awayTitle : pageTitle;
+  if (!document.hidden) foundEgg('tab');
 });
 
 updateScene();
