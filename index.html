@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=5">
-  <script src="assets/scene.js?v=5"></script>
-  <script src="assets/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=6">
+  <script src="assets/scene.js?v=6"></script>
+  <script src="assets/main.js?v=6" defer></script>
 </head>
 <body>
 
@@ -37,8 +37,7 @@
       <p class="lead">I'm Alessio, an engineer. By day I build AI agents, tools and automations for work. By night I do pretty much the same thing, but for myself.</p>
       <p>So far I've earned a little something from it. Mostly dark circles.</p>
       <a class="button" href="#condomind">See what I've made</a>
-      <p class="clock"><span data-clock>At night, the lit window is mine.</span>
-        <button type="button" class="text-button" data-toggle-scene hidden></button></p>
+      <p class="clock"><span data-clock>At night, the lit window is mine.</span></p>
     </div>
 
     <div class="scene">
@@ -59,11 +58,11 @@
         <rect class="wall" x="40" y="74" width="440" height="3000"/>
         <rect x="40" y="90" width="440" height="2912" fill="url(#windows)"/>
         <g data-lights></g>
-        <g class="my-window">
-          <rect x="327" y="208" width="42" height="64" fill="#ffcb47"/>
-          <circle cx="344" cy="238" r="8" fill="#0b2231"/>
-          <path d="M330 272v-8q0-15 14-15t14 15v8z" fill="#0b2231"/>
-          <path d="M353 272l4-15h11v15z" fill="#2b5f79"/>
+        <clipPath id="my-clip"><rect x="327" y="208" width="42" height="64"/></clipPath>
+        <g class="my-window" data-my-window clip-path="url(#my-clip)">
+          <rect class="room" x="327" y="208" width="42" height="64"/>
+          <g class="me"><circle cx="344" cy="238" r="8"/><path d="M330 310v-46q0-15 14-15t14 15v46z"/></g>
+          <path class="laptop" d="M353 272l4-15h11v15z"/>
         </g>
       </svg>
     </div>
@@ -230,7 +229,7 @@
         <output class="big" for="ideas" data-odds>51%</output>
         <p>chance that at least one works out</p>
         <label for="ideas">after trying <strong data-count>70</strong> ideas</label>
-        <input id="ideas" type="range" min="1" max="460" value="70">
+        <input id="ideas" type="range" autocomplete="off" min="1" max="460" value="70">
         <p class="odds-note" data-odds-note aria-live="polite"></p>
       </div>
     </div>
@@ -282,7 +281,6 @@
     "previewDay": "By day my window is empty: I'm at work.",
     "previewNight": "At night, the lit window is mine."
   },
-  "toggle": { "day": "Make it night", "night": "Make the sun rise" },
   "chat": [
     ["What if it rains?", "The rules don't change. The kids do go home earlier, though."],
     ["My neighbour plays the trumpet.", "Quiet hours are in the building rules. Talent, sadly, isn't."],
@@ -305,8 +303,16 @@
   "redacted": ["too small even for you", "no", "absolutely not", "I said let's not"],
   "oddsEnd": "Sadly, 100% is out of reach: it would take infinite ideas. I'm working on it.",
   "neighbours": {
-    "some": "You've woken five neighbours. They've already complained to CondoMind.",
-    "all": "You've woken the whole building: emergency residents' meeting in ten minutes."
+    "some": "Five neighbours awake. They're already complaining to CondoMind.",
+    "all": "Too much noise: the whole building is up. Emergency residents' meeting in ten minutes."
+  },
+  "myLight": {
+    "off": [
+      "Hey! I was working.",
+      "Again? Do I have to get up?",
+      "Fine, I'll sit in the dark. The screen is enough."
+    ],
+    "on": "There. Where was I?"
   },
   "scraper": [
     "Great, it heard you. Now I have to explain.",
@@ -338,6 +344,8 @@
   "eggs": {
     "count": "Easter eggs found: {n} of {total}.",
     "toast": "Easter egg {n} of {total}: {name}",
+    "more": "Easter egg in progress: keep going, there's more",
+    "steps": "{n} of {total}",
     "intro": "Every dark window is a hint.",
     "done": "All of them! You've officially spent more time on this site than I have.",
     "closed": "Window {i}: not found yet",
@@ -348,39 +356,43 @@
       ],
       "neighbours": [
         "Bad neighbour",
-        "Up in the penthouse, some people are still asleep."
+        "At night, up in the penthouse, try knocking on a window."
       ],
       "building": [
         "Emergency meeting",
-        "Five neighbours awake isn't enough."
+        "At night, how many neighbours can you wake before they all get up?"
+      ],
+      "light": [
+        "Energy saving",
+        "At night I work with the light on. For now."
       ],
       "chat": [
         "Persistent resident",
-        "The CondoMind resident has more questions."
+        "The CondoMind resident has more questions. Let them finish."
       ],
       "film": [
         "Until the end credits",
-        "The SubDuet film moves on if you touch it."
+        "The SubDuet film moves on if you touch it. Watch it to the end."
       ],
       "echo": [
         "Quantum encounter",
-        "There's one spot in Duality where two can meet."
+        "There's one spot in Duality where the two entities meet."
       ],
       "review": [
         "The 3 am colleague",
-        "WeCoach has read about me too."
+        "WeCoach has read about me too. Go through the colleagues."
       ],
       "scraper": [
         "It heard you",
-        "Someone on the workbench doesn't know they're at risk."
+        "Someone on the workbench doesn't know they're at risk. Insist."
       ],
       "veil": [
         "A sheet under the sheet",
-        "It did say don't touch."
+        "It did say don't touch. More than once, perhaps."
       ],
       "redacted": [
         "Nosy",
-        "The black bars aren't just decoration."
+        "The black bars aren't just decoration. None of the four."
       ],
       "odds": [
         "Almost 100%",
@@ -388,7 +400,7 @@
       ],
       "alarm": [
         "False alarm",
-        "The lift has a red button."
+        "The lift has a red button. Once isn't enough."
       ],
       "here": [
         "Already here",
@@ -396,11 +408,11 @@
       ],
       "intercom": [
         "Rang them all",
-        "The neighbours on the intercom answer. All five."
+        "Ring every bell on the intercom except mine. Yes, the secret project too."
       ],
       "tab": [
         "I missed you",
-        "Try leaving, then coming back."
+        "Go to another tab, or close the page. Then come back."
       ]
     }
   },

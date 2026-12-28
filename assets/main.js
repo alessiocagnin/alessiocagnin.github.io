@@ -6,15 +6,20 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Easter eggs: each one found lights a window at the bottom of the page. Saved in this browser only.
 const eggIds = Object.keys(texts.eggs.list);
 const eggStore = 'easter-eggs';
+const visitStore = 'visited';
+// Some easter eggs take several steps, and count only once they're complete.
+const eggSteps = { building: 12, light: 3, chat: 3, film: 3, review: 2, scraper: 3, veil: 3, redacted: 4, alarm: 3, intercom: 5 };
+const eggProgress = new Map();
 let foundEggs = new Set();
 try {
   foundEggs = new Set(JSON.parse(localStorage.getItem(eggStore) ?? '[]').filter((id) => eggIds.includes(id)));
 } catch {
   // Storage unavailable: the counter still works until the page is closed.
 }
-const eggToast = document.createElement('p');
+const eggToast = document.createElement('div');
 eggToast.className = 'egg-toast';
 eggToast.setAttribute('role', 'status');
+eggToast.innerHTML = '<span></span><span class="egg-bar" aria-hidden="true"></span>';
 document.body.append(eggToast);
 const eggText = $('[data-egg-text]');
 const eggWindows = eggIds.map((id, index) => {
@@ -22,7 +27,9 @@ const eggWindows = eggIds.map((id, index) => {
   pane.type = 'button';
   pane.addEventListener('click', () => {
     const [name, hint] = texts.eggs.list[id];
-    eggText.textContent = foundEggs.has(id) ? `${name}.` : hint;
+    const values = { n: eggProgress.get(id), total: eggSteps[id] };
+    const steps = eggProgress.has(id) ? ` (${fillEggText(texts.eggs.steps, values)})` : '';
+    eggText.textContent = foundEggs.has(id) ? `${name}.` : hint + steps;
   });
   $('[data-egg-windows]').append(pane);
   return { id, index, pane };
@@ -36,6 +43,7 @@ function showEggs() {
   for (const { id, index, pane } of eggWindows) {
     const found = foundEggs.has(id);
     pane.classList.toggle('on', found);
+    pane.classList.toggle('partial', !found && eggProgress.has(id));
     pane.setAttribute('aria-label', found ? texts.eggs.list[id][0] : fillEggText(texts.eggs.closed, { i: index + 1 }));
   }
 }
@@ -48,28 +56,63 @@ function saveEggs() {
   showEggs();
 }
 let eggTimer;
-function foundEgg(id) {
-  if (foundEggs.has(id)) return;
-  foundEggs.add(id);
-  saveEggs();
-  eggToast.textContent = fillEggText(texts.eggs.toast, { n: foundEggs.size, total: eggIds.length, name: texts.eggs.list[id][0] });
+function showToast(text, done, total) {
+  eggToast.firstElementChild.textContent = text;
+  const bar = eggToast.lastElementChild;
+  bar.hidden = total === 1;
+  bar.replaceChildren(...Array.from({ length: total }, (_, index) => {
+    const step = document.createElement('i');
+    if (index < done) step.className = 'done';
+    return step;
+  }));
   eggToast.classList.add('open');
   clearTimeout(eggTimer);
-  eggTimer = setTimeout(() => eggToast.classList.remove('open'), 3500);
+  eggTimer = setTimeout(() => eggToast.classList.remove('open'), 4000);
 }
-$('[data-egg-reset]').addEventListener('click', () => {
-  foundEggs.clear();
+function foundEgg(id, done = 1) {
+  const total = eggSteps[id] ?? 1;
+  if (foundEggs.has(id) || done < 1) return;
+  if (done < total) {
+    eggProgress.set(id, done);
+    showEggs();
+    showToast(`${texts.eggs.more} (${fillEggText(texts.eggs.steps, { n: done, total })})`, done, total);
+    return;
+  }
+  eggProgress.delete(id);
+  foundEggs.add(id);
   saveEggs();
+  showToast(fillEggText(texts.eggs.toast, { n: foundEggs.size, total: eggIds.length, name: texts.eggs.list[id][0] }), total, total);
+}
+// Starting over also puts everything on the page back in place.
+$('[data-egg-reset]').addEventListener('click', () => {
+  try {
+    localStorage.removeItem(eggStore);
+    localStorage.removeItem(visitStore);
+  } catch {
+    // See above.
+  }
+  location.reload();
 });
 $('[data-eggs]').hidden = false;
 showEggs();
+// Closing the page and coming back counts as coming back. Reloading or changing language doesn't.
+try {
+  if (localStorage.getItem(visitStore) && !sessionStorage.getItem(visitStore)) foundEgg('tab');
+  localStorage.setItem(visitStore, '1');
+  sessionStorage.setItem(visitStore, '1');
+} catch {
+  // See above.
+}
 
 // Hero: the scene follows the time in Italy until the visitor changes it.
 const clock = $('[data-clock]');
-const sceneToggle = $('[data-toggle-scene]');
 let manualScene = false;
 
 let noticeUntil = 0;
+function notice(text) {
+  clock.textContent = text;
+  noticeUntil = Date.now() + 8000;
+}
 
 function clockMode({ hour, weekend }) {
   if (hour < 4) return 'late';
@@ -88,7 +131,6 @@ function updateScene() {
     page.dataset.scene = now.scene;
     clock.textContent = `${time.replace('{h}', now.paddedHour).replace('{m}', now.minute)} ${texts.clock[clockMode(now)]}`;
   }
-  sceneToggle.textContent = texts.toggle[page.dataset.scene];
 }
 function toggleScene() {
   const next = page.dataset.scene === 'day' ? 'night' : 'day';
@@ -99,30 +141,53 @@ function toggleScene() {
   updateScene();
   foundEgg('scene');
 }
-sceneToggle.hidden = false;
-sceneToggle.addEventListener('click', toggleScene);
 $('[data-orb]').addEventListener('click', toggleScene);
 
-// Hero: click the other windows to wake up the neighbours.
+// Hero: at night, click the windows to wake up the neighbours. After a dozen, the noise wakes everyone.
 const lights = $('[data-lights]');
-for (let row = 0; row < 6; row++) {
+for (let row = 0; row < 28; row++) {
   for (let column = 0; column < 5; column++) {
     if (row === 1 && column === 3) continue;
     const pane = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     const attributes = { x: 63 + column * 88, y: 104 + row * 104, width: 42, height: 64 };
     for (const [name, value] of Object.entries(attributes)) pane.setAttribute(name, value);
-    pane.addEventListener('click', () => {
-      pane.classList.toggle('on');
-      const awake = lights.querySelectorAll('.on').length;
-      const notice = awake === lights.children.length ? 'all' : awake === 5 ? 'some' : null;
-      if (!notice) return;
-      clock.textContent = texts.neighbours[notice];
-      noticeUntil = Date.now() + 10_000;
-      foundEgg(notice === 'all' ? 'building' : 'neighbours');
-    });
     lights.append(pane);
   }
 }
+let everyoneUp = false;
+lights.addEventListener('click', ({ target }) => {
+  if (target === lights) return;
+  target.classList.toggle('on');
+  if (everyoneUp || !target.classList.contains('on')) return;
+  const awake = lights.querySelectorAll('.on').length;
+  if (awake === 1 || !foundEggs.has('neighbours')) foundEgg('neighbours');
+  else foundEgg('building', awake);
+  if (awake === 5) notice(texts.neighbours.some);
+  if (awake < eggSteps.building) return;
+  everyoneUp = true;
+  foundEgg('building', awake);
+  notice(texts.neighbours.all);
+  [...lights.children].forEach((pane, index) => {
+    setTimeout(() => pane.classList.add('on'), reducedMotion ? 0 : 150 + index * 45 + Math.random() * 250);
+  });
+});
+
+// Hero: switch off my light too. Twice I get up to turn it back on, then I give up.
+const myWindow = $('[data-my-window]');
+let myLightStep = 0;
+myWindow.addEventListener('click', () => {
+  if (myWindow.classList.contains('off')) return;
+  myWindow.classList.add('off');
+  notice(texts.myLight.off[myLightStep++]);
+  foundEgg('light', myLightStep);
+  if (myLightStep === texts.myLight.off.length) return;
+  setTimeout(() => myWindow.classList.add('up'), 1500);
+  setTimeout(() => {
+    myWindow.classList.remove('off');
+    if (page.dataset.scene === 'night') notice(texts.myLight.on);
+  }, 2500);
+  setTimeout(() => myWindow.classList.remove('up'), 3200);
+});
 
 // CondoMind: the resident has more questions.
 const messages = $('[data-messages]');
@@ -139,10 +204,10 @@ chatInput.addEventListener('click', () => {
   const [question, answer] = texts.chat[chatStep++];
   addMessage(question, 'in');
   addMessage(answer, 'out');
+  foundEgg('chat', chatStep);
   if (chatStep === texts.chat.length) {
     chatInput.textContent = texts.chatEnd;
     chatInput.disabled = true;
-    foundEgg('chat');
   }
 });
 
@@ -154,7 +219,7 @@ $('[data-screen]').addEventListener('click', () => {
   $('[data-sub-a]').lang = lang;
   $('[data-sub-a]').textContent = first;
   $('[data-sub-b]').textContent = second;
-  if (subStep === texts.subs.length - 1) foundEgg('film');
+  foundEgg('film', subStep);
 });
 
 // Duality: the echo mirrors the other dot on both axes. They can only meet in the middle.
@@ -204,7 +269,7 @@ $('[data-review]').addEventListener('click', () => {
   $('[data-strength]').textContent = strength;
   $('[data-improve]').textContent = improve;
   $('[data-score]').textContent = score;
-  if (reviewStep === texts.reviews.length - 1) foundEgg('review');
+  foundEgg('review', reviewStep);
 });
 
 // Workbench: peek under the sheet, or poke the redacted projects.
@@ -214,21 +279,22 @@ let veilTimer;
 veil.addEventListener('click', () => {
   $('[data-veil-text]').textContent = texts.veil[Math.min(veilStep++, texts.veil.length - 1)];
   veil.classList.add('peek');
-  foundEgg('veil');
+  foundEgg('veil', veilStep);
   clearTimeout(veilTimer);
   veilTimer = setTimeout(() => veil.classList.remove('peek'), 1600);
 });
+const poked = new Set();
 document.querySelectorAll('[data-redacted] li').forEach((item, index) => {
   item.querySelector('button').addEventListener('click', () => {
     item.querySelector('span').textContent = texts.redacted[index];
-    foundEgg('redacted');
+    foundEgg('redacted', poked.add(index).size);
   });
 });
 
 let scraperStep = 0;
 $('[data-scraper]').addEventListener('click', () => {
   $('[data-scraper-text]').textContent = texts.scraper[scraperStep++ % texts.scraper.length];
-  foundEgg('scraper');
+  foundEgg('scraper', scraperStep);
 });
 
 // Odds: probability that at least one of n ideas works, at 1% each.
@@ -250,7 +316,7 @@ const bellsRung = new Set();
 document.querySelectorAll('[data-bell]').forEach((bell, index) => {
   bell.addEventListener('click', () => {
     $('[data-intercom]').textContent = texts.bells[index];
-    if (bellsRung.add(index).size === texts.bells.length) foundEgg('intercom');
+    foundEgg('intercom', bellsRung.add(index).size);
   });
 });
 
@@ -322,7 +388,7 @@ const alarm = lift.querySelector('.lift-alarm');
 alarm.setAttribute('aria-label', texts.lift.alarm);
 alarm.addEventListener('click', () => {
   liftSays(texts.lift.alarms[alarmStep++ % texts.lift.alarms.length]);
-  foundEgg('alarm');
+  foundEgg('alarm', alarmStep);
 });
 document.body.append(lift);
 function updateFloor() {

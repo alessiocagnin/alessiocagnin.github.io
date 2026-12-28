@@ -141,6 +141,16 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 :root[data-scene="day"] .antenna { stroke: var(--shutter); }
 [data-lights] rect { fill: #e8a93a; opacity: 0; pointer-events: auto; cursor: pointer; }
 [data-lights] rect.on { opacity: 1; }
+:root[data-scene="day"] [data-lights] { display: none; }
+.my-window { pointer-events: auto; cursor: pointer; }
+.building .my-window * { transition: fill .12s, transform .6s ease-in-out; }
+.room { fill: var(--lamp); }
+.me { fill: #0b2231; }
+.laptop { fill: #2b5f79; }
+.my-window.off .room { fill: #0a1a26; }
+.my-window.off .me { fill: #47778f; }
+.my-window.off .laptop { fill: #c9efff; }
+.my-window.up .me { transform: translate(7px, -13px); }
 .my-window { animation: lamp-on .7s .5s steps(1) backwards; }
 :root[data-scene="day"] .my-window { display: none; }
 @keyframes lamp-on {
@@ -324,7 +334,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 /* Easter eggs */
 .copy .eggs { margin-top: 2.25rem; }
 .eggs p { min-height: 3.2em; }
-.egg-windows { display: grid; grid-template-columns: repeat(5, 2.75rem); gap: .6rem; width: max-content; margin: .75rem 0; padding: .9rem; border-top: .6rem solid var(--trim); background: var(--wall); }
+.egg-windows { display: grid; grid-template-columns: repeat(8, 2.75rem); gap: .6rem; width: max-content; margin: .75rem 0; padding: .9rem; border-top: .6rem solid var(--trim); background: var(--wall); }
 .egg-windows button {
   height: 2.75rem;
   padding: 0;
@@ -332,6 +342,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   background: linear-gradient(var(--shutter), var(--shutter)) center / 3px 100% no-repeat, #123246;
 }
 .egg-windows button:hover { background-color: #2b5f79; }
+.egg-windows button.partial { background-color: #8a6a1f; }
 .egg-windows button.on { background-color: var(--lamp); }
 .egg-toast {
   position: fixed;
@@ -351,6 +362,9 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   transform: translate(-50%, -1rem);
   transition: opacity .2s, transform .2s, visibility .2s;
 }
+.egg-bar { display: flex; gap: .25rem; margin-top: .6rem; }
+.egg-bar i { flex: 1; height: .45rem; border-radius: .2rem; background: #4a5359; }
+.egg-bar i.done { background: var(--lamp); }
 .egg-toast.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* Lift */
@@ -429,6 +443,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   .split.under { gap: 1.5rem; }
   .screen { aspect-ratio: 1.35; }
   .closing { padding-bottom: 7rem; }
+  .egg-windows { grid-template-columns: repeat(4, 2.75rem); }
   .wecoach .copy { order: -1; }
   .msg { max-width: 90%; }
 }
