@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-scene="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alessio Cagnin, aspirante indie hacker</title>
-  <meta name="description" content="Ingegnere. Di giorno costruisco agenti AI, di notte i miei progetti. Ricavi finora: zero euro.">
-  <meta name="theme-color" content="#0e2a3b">
+  <meta name="description" content="Ingegnere. Di giorno costruisco agenti AI, di notte i miei progetti. Eccoli, più o meno tutti.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Alessio Cagnin, aspirante indie hacker">
-  <meta property="og:description" content="Ingegnere. Di giorno costruisco agenti AI, di notte i miei progetti. Ricavi finora: zero euro.">
+  <meta property="og:description" content="Ingegnere. Di giorno costruisco agenti AI, di notte i miei progetti. Eccoli, più o meno tutti.">
   <meta property="og:url" content="https://alessiocagnin.github.io/it/">
   <meta property="og:image" content="https://alessiocagnin.github.io/assets/social-it.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +17,7 @@
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/scene.js"></script>
   <script src="../assets/main.js" defer></script>
 </head>
 <body>
@@ -34,38 +34,39 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1>Sto provando a fare l'indie hacker.</h1>
-      <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni. Di notte faccio più o meno la stessa cosa, ma gratis.</p>
-      <p>Ricavi finora: 0 €. In compenso dormo meno.</p>
+      <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni per lavoro. Di notte faccio più o meno la stessa cosa, ma per conto mio.</p>
+      <p>Finora ci ho guadagnato qualcosina. Soprattutto occhiaie.</p>
       <a class="button" href="#projects">Guarda cosa ho combinato</a>
-      <p class="clock" data-clock
-        data-work="Da me sono le {time}, quindi sono al lavoro. Il bello comincia stanotte."
-        data-night="Da me sono le {time}. La finestra accesa è la mia."
-        data-rest="Da me sono le {time}. Risparmio le energie per il turno di notte.">La finestra accesa è la mia.</p>
+      <p class="clock"><span data-clock>Di notte, la finestra accesa è la mia.</span>
+        <button type="button" class="text-button" data-toggle-scene hidden></button></p>
     </div>
 
-    <svg class="building" viewBox="0 0 520 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" data-building>
-      <defs>
-        <pattern id="windows" x="40" y="90" width="88" height="104" patternUnits="userSpaceOnUse">
-          <rect x="8" y="14" width="13" height="64" fill="#0b2231"/>
-          <rect x="67" y="14" width="13" height="64" fill="#0b2231"/>
-          <rect x="23" y="14" width="42" height="64" fill="#123246"/>
-          <path d="M44 14v64M23 40h42" stroke="#0b2231" stroke-width="3"/>
-          <rect x="4" y="80" width="80" height="5" fill="#2b5f79"/>
-        </pattern>
-      </defs>
-      <path d="M96 60V8M76 18h40M82 30h28" stroke="#2b5f79" stroke-width="5" fill="none"/>
-      <path d="M380 60V26h46v34" fill="#1d4b63"/>
-      <rect x="26" y="58" width="468" height="16" fill="#2b5f79"/>
-      <rect x="40" y="74" width="440" height="640" fill="#1d4b63"/>
-      <rect x="40" y="90" width="440" height="624" fill="url(#windows)"/>
-      <g data-lights></g>
-      <g class="my-window">
-        <rect x="327" y="208" width="42" height="64" fill="#ffcb47"/>
-        <circle cx="344" cy="238" r="8" fill="#0b2231"/>
-        <path d="M330 272v-8q0-15 14-15t14 15v8z" fill="#0b2231"/>
-        <path d="M353 272l4-15h11v15z" fill="#2b5f79"/>
-      </g>
-    </svg>
+    <div class="scene">
+      <button type="button" class="orb" data-orb aria-label="Passa dal giorno alla notte e viceversa"></button>
+      <svg class="building" viewBox="0 0 520 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs>
+          <pattern id="windows" x="40" y="90" width="88" height="104" patternUnits="userSpaceOnUse">
+            <rect class="shutter" x="8" y="14" width="13" height="64"/>
+            <rect class="shutter" x="67" y="14" width="13" height="64"/>
+            <rect class="pane" x="23" y="14" width="42" height="64"/>
+            <path class="frame" d="M44 14v64M23 40h42"/>
+            <rect class="trim" x="4" y="80" width="80" height="5"/>
+          </pattern>
+        </defs>
+        <path class="antenna" d="M96 60V8M76 18h40M82 30h28"/>
+        <path class="wall" d="M380 60V26h46v34"/>
+        <rect class="trim" x="26" y="58" width="468" height="16"/>
+        <rect class="wall" x="40" y="74" width="440" height="640"/>
+        <rect x="40" y="90" width="440" height="624" fill="url(#windows)"/>
+        <g data-lights></g>
+        <g class="my-window">
+          <rect x="327" y="208" width="42" height="64" fill="#ffcb47"/>
+          <circle cx="344" cy="238" r="8" fill="#0b2231"/>
+          <path d="M330 272v-8q0-15 14-15t14 15v8z" fill="#0b2231"/>
+          <path d="M353 272l4-15h11v15z" fill="#2b5f79"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </header>
 
@@ -75,37 +76,40 @@
     <div class="wrap split">
       <div class="copy">
         <h2>CondoMind</h2>
-        <p class="lead">Un assistente AI per chi amministra condomìni, cioè per chi riceve messaggi sul cortile a mezzanotte.</p>
-        <p>Risponde ai condòmini a qualsiasi ora, chiarisce i dubbi legali citando le norme e trasforma quattro appunti in un verbale presentabile. È in beta, con una demo gratuita e senza registrazione.</p>
-        <p>È il mio progetto più serio. Ha perfino una sezione prezzi.</p>
+        <p class="lead">Un assistente AI per amministratori di condominio, cioè per chi riceve messaggi sul cortile a mezzanotte.</p>
+        <p>Risponde ai condòmini 24 ore su 24 con le informazioni del loro condominio, chiarisce i dubbi legali citando gli articoli di legge e trasforma gli appunti in verbali e comunicazioni presentabili.</p>
+        <p>È il mio progetto principale, e faccio tutto io: frontend, backend, database, AI, pagamenti, design e strategia. Le riunioni sono molto rapide. È in beta, con una demo gratuita e senza registrazione.</p>
         <a class="button" data-check href="https://www.condomind.com">Apri CondoMind</a>
       </div>
-      <div class="chat" role="img" aria-label="Chat di esempio: alle 23:47 un condòmino chiede del cortile e l'assistente risponde.">
+      <div class="chat">
         <p class="chat-time">23:47</p>
-        <p class="msg in">Scusi l'ora. Fino a che ora i bambini possono giocare a pallone in cortile?</p>
-        <p class="msg out">Buonasera! Fino alle 20, secondo il regolamento.</p>
-        <p class="msg in">E a quelli che stanno giocando adesso chi glielo dice?</p>
-        <p class="msg out">Sono un'AI. In cortile non ci scendo.</p>
+        <div class="messages" data-messages aria-live="polite">
+          <p class="msg in">Scusi l'ora. Fino a che ora i bambini possono giocare a pallone in cortile?</p>
+          <p class="msg out">Buonasera! Fino alle 20, secondo il regolamento del condominio.</p>
+          <p class="msg in">E a quelli che stanno giocando adesso chi glielo dice?</p>
+          <p class="msg out">Sono un'AI. In cortile non ci scendo.</p>
+        </div>
+        <button type="button" class="chat-input" data-chat>Scrivi un messaggio…</button>
       </div>
     </div>
   </section>
 
   <section class="band subduet">
     <div class="wrap">
-      <div class="screen" role="img" aria-label="La scena di un film con sottotitoli in italiano e in inglese insieme.">
-        <div class="moon"></div>
-        <div class="hill"></div>
-        <p class="subs"><span>Sono le 3. Ci stai ancora lavorando?</span><span lang="en">It's 3 am. Are you still working on it?</span></p>
-      </div>
+      <button type="button" class="screen" data-screen aria-label="Prossima battuta del film">
+        <span class="moon"></span>
+        <span class="hill"></span>
+        <span class="subs" aria-live="polite"><span data-sub-a lang="en">It's 3 am. Are you still working on it?</span><span data-sub-b>Sono le 3. Ci stai ancora lavorando?</span></span>
+      </button>
       <div class="split under">
         <div class="copy">
           <h2>SubDuet</h2>
-          <p class="lead">Un'estensione per Chrome che mostra i sottotitoli di Prime Video in due lingue insieme.</p>
+          <p class="lead">Un'estensione per il browser che mostra i sottotitoli di Prime Video in due lingue insieme.</p>
         </div>
         <div class="copy">
-          <p>Per chi sta imparando una lingua, o divide il divano con qualcuno che ne parla un'altra. Se una lingua manca, la traduce gratis direttamente sul tuo computer. Niente account, pubblicità o tracciamento.</p>
-          <p>Google l'ha revisionata e approvata. Per ora è la recensione migliore che ho ricevuto.</p>
-          <a class="button" data-check href="https://chromewebstore.google.com/detail/subduet-dual-subtitles-fo/bjdedbeiklobdgenkacknfnhbnkgkdfe">Aggiungila a Chrome</a>
+          <p>Per chi sta imparando una lingua, o divide il divano con qualcuno che ne parla un'altra. Usa i sottotitoli ufficiali e, se una lingua manca, la traduce direttamente sul tuo computer. È gratuita, senza account, pubblicità o tracciamento.</p>
+          <p>L'ho lanciata da poco ed è un esperimento: parto da Prime Video e, se piace, la porto anche su altri servizi. Se non piace, avrò comunque migliorato il mio inglese.</p>
+          <a class="button" data-check href="https://chromewebstore.google.com/detail/subduet-dual-subtitles-fo/bjdedbeiklobdgenkacknfnhbnkgkdfe">Installa SubDuet</a>
         </div>
       </div>
     </div>
@@ -119,12 +123,18 @@
     </div>
     <div class="wrap split under">
       <div class="copy">
-        <p class="lead">Un browser game in cui controlli due personaggi, in due dimensioni, con gli stessi tasti.</p>
-        <p class="hint">Muovi il puntatore qui sopra: la tua eco fa il contrario.</p>
+        <p class="lead">Un gioco di sopravvivenza quantistica: controlli due entità contemporaneamente, e una delle due non collabora.</p>
+        <p>La tua Eco replica ogni tua mossa, ma a ogni livello segue regole diverse. Devi far sopravvivere entrambe il più a lungo possibile e scalare la classifica mondiale. Si gioca nel browser, senza login né download.</p>
+        <p data-hint>Muovi il puntatore qui sopra e prova a farle incontrare.</p>
       </div>
       <div class="copy">
-        <p>Uno sei tu. L'altro è il tuo riflesso, e il modo in cui ti copia cambia a ogni livello. Devi portarli entrambi al loro portale mentre qualcuno ti sta cercando.</p>
-        <p>L'ho creato per la Cursor Vibe Jam 2026. Cuffie consigliate, pazienza obbligatoria.</p>
+        <p>L'ho costruito in una manciata di notti per la <a data-check href="https://vibejam.com/2026/">Cursor Vibe Jam 2026</a>, la game jam in cui almeno il 90% del codice deve scriverlo l'AI. È andata meglio del previsto:</p>
+        <ul class="results">
+          <li><strong>118º su 945</strong> giochi in gara</li>
+          <li><strong>Tra i 10 più giocati</strong>, pur essendo uscito quasi un mese dopo i primi</li>
+          <li><strong>Top 3</strong> nella categoria Arcade</li>
+          <li><strong>Circa 7 minuti</strong> di sessione mediana, tra le più lunghe della jam</li>
+        </ul>
         <a class="button" data-check href="https://duality-game-vibejam.vercel.app">Gioca a Duality</a>
       </div>
     </div>
@@ -132,19 +142,22 @@
 
   <section class="band wecoach">
     <div class="wrap split flip">
-      <div class="review" role="img" aria-label="Esempio: il commento di un collega diventa un punto di forza, un aspetto da migliorare e un punteggio.">
-        <blockquote>«Marco è bravissimo. Ma quando dice che ci guarda dopo, quel dopo non arriva mai.»</blockquote>
-        <dl>
-          <div><dt>Punto di forza</dt><dd>Bravissimo</dd></div>
-          <div><dt>Da migliorare</dt><dd>La definizione di «dopo»</dd></div>
-          <div><dt>Punteggio</dt><dd class="score">3,8</dd></div>
-        </dl>
+      <div class="review">
+        <div aria-live="polite">
+          <blockquote data-quote>«Marco è bravissimo. Ma quando dice che ci guarda dopo, quel dopo non arriva mai.»</blockquote>
+          <dl>
+            <div><dt>Punto di forza</dt><dd data-strength>Bravissimo</dd></div>
+            <div><dt>Da migliorare</dt><dd data-improve>La definizione di «dopo»</dd></div>
+            <div><dt>Punteggio</dt><dd class="score" data-score>3,8</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="text-button" data-review>Leggi il prossimo collega</button>
       </div>
       <div class="copy">
         <h2>WeCoach AI</h2>
-        <p class="lead">Una demo per le risorse umane: i colleghi scrivono quello che pensano e l'AI ne ricava qualcosa di utile.</p>
-        <p>Separa i punti di forza dalle cose su cui lavorare, dà un punteggio a ogni feedback, individua le tendenze e suggerisce dove intervenire.</p>
-        <p>Ci sono già dei dati di esempio, così puoi provarla senza litigare con nessuno.</p>
+        <p class="lead">Un MVP per le risorse umane: trasforma i feedback scritti a ruota libera tra colleghi in qualcosa di utile.</p>
+        <p>Dà punteggi oggettivi, riconosce i temi ricorrenti e prepara una panoramica per manager e HR. A ogni persona suggerisce i punti di forza e le aree su cui lavorare. Il tempo di revisione manuale scende di oltre il 95%.</p>
+        <p>L'ho costruito per candidarmi in WeRoad. Mi hanno assunto, quindi almeno un utente soddisfatto c'è stato.</p>
         <a class="button" data-check href="https://wecoach-ai.vercel.app">Prova WeCoach AI</a>
       </div>
     </div>
@@ -163,22 +176,40 @@
           <p>Probabilmente lo abbandonerò. Non ho ancora trovato il momento giusto per dirglielo.</p>
         </li>
         <li>
-          <h3>Il prossimo grande progetto</h3>
-          <p>Nuovo di zecca, parte appena trovo l'idea giusta. Tutto il resto è pronto, soprattutto l'entusiasmo.</p>
+          <h3>Il prossimo tool</h3>
+          <p>Parte appena trovo l'idea giusta. Tutto il resto è pronto, soprattutto l'entusiasmo.</p>
         </li>
       </ul>
 
-      <div class="split hidden-stuff">
+      <div class="split block">
+        <button type="button" class="veil" data-veil aria-label="Sbircia sotto il telo">
+          <svg viewBox="0 0 480 360" aria-hidden="true">
+            <path class="plinth" d="M110 290h260v70H110z"/>
+            <path class="plinth-top" d="M94 274h292v20H94z"/>
+            <path class="under-veil" d="M152 274c4-70 22-128 60-142 30-11 78-8 98 22 20 32 18 82 22 120z"/>
+            <g class="cloth">
+              <path class="cloth-main" d="M118 282c14-60 18-150 74-176 26-12 50 6 78-4 44-14 76 20 84 72 6 40 6 74 16 108-14 8-24-6-38 0s-26 8-40 0-28-6-42 0-28 8-44 0-28-6-42 0-30 8-46 0z"/>
+              <path class="cloth-fold" d="M196 122c-18 44-22 96-30 146M262 116c6 50-4 98 2 150M322 136c10 42 8 86 18 130"/>
+            </g>
+          </svg>
+        </button>
         <div class="copy">
-          <h2>E poi ci sono gli altri</h2>
-          <p class="lead">Qui non c'è proprio tutto. Alcuni progetti sono troppo piccoli per essere pubblici. Di altri, semplicemente, mi vergogno.</p>
-          <p>Non dirò quali sono quali.</p>
+          <h2 class="smaller">Il progetto segreto</h2>
+          <p class="lead">Ha un nome. Ha un logo, pure animato. Gli manca solo un dettaglio: decidere cosa debba fare.</p>
+          <p data-veil-text aria-live="polite">Per ora resta sotto il telo. Non toccare, per favore.</p>
         </div>
-        <ul class="redacted">
-          <li><span class="bar" style="width:46%"></span>troppo piccolo</li>
-          <li><span class="bar" style="width:62%"></span>mi vergogno</li>
-          <li><span class="bar" style="width:34%"></span>mi vergogno molto</li>
-          <li><span class="bar" style="width:54%"></span>non parliamone</li>
+      </div>
+
+      <div class="split block">
+        <div class="copy">
+          <h2 class="smaller">E poi ci sono gli altri</h2>
+          <p class="lead">Qui non c'è proprio tutto. Alcuni progetti sono troppo piccoli per essere pubblici. Di altri, semplicemente, mi vergogno.</p>
+        </div>
+        <ul class="redacted" data-redacted>
+          <li><button type="button" style="width:42%" aria-label="Progetto censurato 1"></button><span aria-live="polite">troppo piccolo</span></li>
+          <li><button type="button" style="width:54%" aria-label="Progetto censurato 2"></button><span aria-live="polite">mi vergogno</span></li>
+          <li><button type="button" style="width:32%" aria-label="Progetto censurato 3"></button><span aria-live="polite">mi vergogno molto</span></li>
+          <li><button type="button" style="width:48%" aria-label="Progetto censurato 4"></button><span aria-live="polite">non parliamone</span></li>
         </ul>
       </div>
     </div>
@@ -192,24 +223,91 @@
         <p>Da ingegnere so che la legge non dice proprio questo. Ma diamo a ogni idea l'1% di probabilità di successo, che è già generoso, e facciamo due conti.</p>
       </div>
       <div class="calc">
-        <output class="big" for="ideas" data-odds>50%</output>
+        <output class="big" for="ideas" data-odds>51%</output>
         <p>di probabilità che almeno una funzioni</p>
-        <label for="ideas">dopo averne provate <strong data-count>69</strong></label>
-        <input id="ideas" type="range" min="1" max="460" value="69">
+        <label for="ideas">dopo averne provate <strong data-count>70</strong></label>
+        <input id="ideas" type="range" min="1" max="460" value="70">
+        <p class="odds-note" data-odds-note aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band about">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Chi abita a quella finestra</h2>
+        <p class="lead">Un ingegnere: elettronico prima, dei sistemi di controllo poi. Ho fatto anche ricerca all'Università di Padova, sui gemelli digitali delle reti energetiche.</p>
+        <p>Prima di tutto questo, per 14 anni ho fatto atletica: velocità e salto in lungo. Gli sprint li facevo davvero, in pista. Adesso li faccio da seduto.</p>
+      </div>
+      <div class="jump">
+        <svg viewBox="0 0 560 250" aria-hidden="true">
+          <path class="lane" d="M0 200h250v50H0z"/>
+          <path class="sand" d="M250 200h310v50H250z"/>
+          <path class="board" d="M222 200h18v10h-18z"/>
+          <g class="athlete" data-athlete>
+            <circle cx="42" cy="118" r="11"/>
+            <path d="M39 132l-7 32M37 138l20 9 11-11M36 138l-18 11-9-9M32 164l20 11-3 23M32 164l-10 19-19 3"/>
+          </g>
+        </svg>
+        <p class="jump-row"><button type="button" class="button" data-jump>Salta</button> <span data-jump-result aria-live="polite"></span></p>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="morning">
+<footer class="closing">
   <div class="wrap">
-    <h2>È mattina. Mi tocca il lavoro vero.</h2>
-    <p class="lead">Se vuoi parlare di AI, di progetti o di come si arriva al primo euro, mi trovi su LinkedIn.</p>
+    <div class="only-day">
+      <h2>È giorno. Mi tocca il lavoro vero.</h2>
+      <p class="lead">Se vuoi parlare di AI, di progetti o di idee per il backlog, che non bastano mai, mi trovi su LinkedIn.</p>
+    </div>
+    <div class="only-night">
+      <h2>Ancora un commit e vado a dormire.</h2>
+      <p class="lead">Se vuoi parlare di AI, di progetti o di idee per il backlog, che non bastano mai, mi trovi su LinkedIn. A quest'ora rispondo pure.</p>
+    </div>
     <a class="button" href="https://www.linkedin.com/in/alessio-cagnin" rel="me">Scrivimi su LinkedIn</a>
   </div>
-  <div class="sun" aria-hidden="true"></div>
+  <button type="button" class="big-orb" data-snooze><span data-snooze-text aria-live="polite">Posticipa</span></button>
 </footer>
+
+<script type="application/json" id="texts">
+{
+  "clock": {
+    "work": "Da me sono le {time}: la mia finestra è vuota perché sono al lavoro.",
+    "away": "Da me sono le {time}: la mia finestra è vuota, ma torno stanotte.",
+    "evening": "Da me sono le {time}: la finestra accesa è la mia, sto per cominciare.",
+    "night": "Da me sono le {time}: la finestra accesa è la mia.",
+    "asleep": "Da me sono le {time}: la finestra accesa è la mia, ma in teoria dormo.",
+    "previewDay": "Di giorno la mia finestra è vuota: sono al lavoro.",
+    "previewNight": "Di notte la finestra accesa è la mia."
+  },
+  "toggle": { "day": "Fai calare la notte", "night": "Fai sorgere il sole" },
+  "chat": [
+    ["E se piove?", "Il regolamento non cambia. Però i bambini rientrano prima."],
+    ["Il vicino suona la tromba.", "Gli orari del silenzio sono nel regolamento. Il talento, purtroppo, no."],
+    ["Ma lei non dorme mai?", "No. Ho preso da chi mi ha programmato."]
+  ],
+  "chatEnd": "Il condòmino è andato a dormire",
+  "subs": [
+    ["en", "It's 3 am. Are you still working on it?", "Sono le 3. Ci stai ancora lavorando?"],
+    ["fr", "Cinq minutes et je vais me coucher.", "Cinque minuti e vado a letto."],
+    ["de", "Das hast du gestern auch gesagt.", "L'hai detto anche ieri."],
+    ["es", "Esta vez es diferente.", "Questa volta è diverso."]
+  ],
+  "met": "Si sono incontrate. Nel gioco è molto più complicato.",
+  "reviews": [
+    ["«Marco è bravissimo. Ma quando dice che ci guarda dopo, quel dopo non arriva mai.»", "Bravissimo", "La definizione di «dopo»", "3,8"],
+    ["«Giulia risolve tutto in dieci minuti. Poi ci mette due giorni a raccontarlo.»", "Velocità", "Sintesi", "4,1"],
+    ["«Alessio è sempre disponibile. Anche alle 3 di notte. Soprattutto alle 3 di notte.»", "Disponibilità", "Disponibilità", "3,9"]
+  ],
+  "veil": ["Sotto il telo c'è un altro telo. Ti avevo avvisato.", "Ancora? È sempre un telo.", "Ok, sei insistente. Se hai un'idea su cosa possa fare, scrivimi."],
+  "redacted": ["troppo piccolo anche per te", "no", "assolutamente no", "avevo detto non parliamone"],
+  "oddsEnd": "Il 100% purtroppo non si può raggiungere: servirebbero infinite idee. Ci sto lavorando.",
+  "jumps": ["Nullo. Succede anche alle idee migliori.", "Nullo di un soffio.", "Valido! Peccato che nessuno stesse misurando."],
+  "snooze": { "day": ["Altri cinque minuti", "Solo altri cinque", "Va bene, mi alzo"], "night": ["Un altro commit", "L'ultimo, giuro", "Va bene, dormo"] }
+}
+</script>
 
 </body>
 </html>
