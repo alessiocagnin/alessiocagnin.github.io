@@ -243,6 +243,10 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   overflow: hidden;
   background: linear-gradient(90deg, #06303c 50%, #42092f 50%);
 }
+/* On touch screens, dragging sideways or from the dot moves it. Swiping up and down still scrolls. */
+.arena { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.arena .you { pointer-events: auto; touch-action: none; }
+.you::before { content: ""; position: absolute; inset: -1rem; border-radius: 50%; }
 /* The title is split exactly where the two dimensions meet. */
 .arena h2 {
   width: 100%;
