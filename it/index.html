@@ -16,13 +16,13 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/style.css?v=3">
-  <script src="../assets/scene.js?v=3"></script>
-  <script src="../assets/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=4">
+  <script src="../assets/scene.js?v=4"></script>
+  <script src="../assets/main.js?v=4" defer></script>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="top" data-floor="Attico">
   <nav class="wrap top" aria-label="Principale">
     <span>Alessio Cagnin</span>
     <span class="top-links">
@@ -36,7 +36,7 @@
       <h1>Sto provando a fare l'indie hacker.</h1>
       <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni per lavoro. Di notte faccio più o meno la stessa cosa, ma per conto mio.</p>
       <p>Finora ci ho guadagnato qualcosina. Soprattutto occhiaie.</p>
-      <a class="button" href="#projects">Guarda cosa ho combinato</a>
+      <a class="button" href="#condomind">Guarda cosa ho combinato</a>
       <p class="clock"><span data-clock>Di notte, la finestra accesa è la mia.</span>
         <button type="button" class="text-button" data-toggle-scene hidden></button></p>
     </div>
@@ -70,9 +70,9 @@
   </div>
 </header>
 
-<main id="projects">
+<main>
 
-  <section class="band condomind">
+  <section class="band condomind" id="condomind" data-floor="CondoMind">
     <div class="wrap split">
       <div class="copy">
         <h2>CondoMind</h2>
@@ -94,7 +94,7 @@
     </div>
   </section>
 
-  <section class="band subduet">
+  <section class="band subduet" id="subduet" data-floor="SubDuet">
     <div class="wrap">
       <button type="button" class="screen" data-screen aria-label="Prossima battuta del film">
         <span class="moon"></span>
@@ -115,7 +115,7 @@
     </div>
   </section>
 
-  <section class="band duality">
+  <section class="band duality" id="duality" data-floor="Duality">
     <div class="arena" data-arena>
       <span class="dot you"></span>
       <span class="dot echo"></span>
@@ -140,7 +140,7 @@
     </div>
   </section>
 
-  <section class="band wecoach">
+  <section class="band wecoach" id="wecoach" data-floor="WeCoach AI">
     <div class="wrap split flip">
       <div class="review">
         <div aria-live="polite">
@@ -163,7 +163,7 @@
     </div>
   </section>
 
-  <section class="band bench">
+  <section class="band bench" id="workbench" data-floor="In cantiere">
     <div class="wrap">
       <h2>Ancora in cantiere</h2>
       <ul class="works">
@@ -172,15 +172,19 @@
           <p>Per ora gira solo sul mio computer, dove ha una community affezionata di un giocatore.</p>
         </li>
         <li>
-          <h3>Uno scraper su Apify</h3>
-          <p>Probabilmente lo abbandonerò. Non ho ancora trovato il momento giusto per dirglielo.</p>
+          <h3><button type="button" class="plain" data-scraper>Uno scraper su Apify</button></h3>
+          <p data-scraper-text aria-live="polite">Probabilmente lo abbandonerò. Non ho ancora trovato il momento giusto per dirglielo.</p>
         </li>
         <li>
           <h3>Il prossimo tool</h3>
           <p>Parte appena trovo l'idea giusta. Tutto il resto è pronto, soprattutto l'entusiasmo.</p>
         </li>
       </ul>
+    </div>
+  </section>
 
+  <section class="band bench secret" id="secret" data-floor="Il ripostiglio">
+    <div class="wrap">
       <div class="split block">
         <button type="button" class="veil" data-veil aria-label="Sbircia sotto il telo">
           <svg viewBox="0 0 480 360" aria-hidden="true">
@@ -215,7 +219,7 @@
     </div>
   </section>
 
-  <section class="band odds">
+  <section class="band odds" id="odds" data-floor="Probabilità">
     <div class="wrap split">
       <div class="copy">
         <h2>Prima o poi una funzionerà</h2>
@@ -234,29 +238,42 @@
 
 </main>
 
-<footer class="closing">
-  <div class="wrap">
-    <div class="only-day">
-      <h2>È giorno. Mi tocca il lavoro vero.</h2>
-      <p class="lead">Se vuoi parlare di AI, di progetti o di idee per il backlog, che non bastano mai, mi trovi su LinkedIn.</p>
+<footer class="closing" id="door" data-floor="Citofono">
+  <div class="wrap split">
+    <div class="copy">
+      <h2>Se passi di qui, citofona</h2>
+      <p class="lead">Per parlare di AI, di progetti, o per regalarmi un'idea per il backlog, mi trovi su LinkedIn.</p>
+      <p>Oppure suona ai vicini. Ormai li conosci.</p>
+      <a class="button" href="https://www.linkedin.com/in/alessio-cagnin" rel="me">Scrivimi su LinkedIn</a>
     </div>
-    <div class="only-night">
-      <h2>Ancora un commit e vado a dormire.</h2>
-      <p class="lead">Se vuoi parlare di AI, di progetti o di idee per il backlog, che non bastano mai, mi trovi su LinkedIn. A quest'ora rispondo pure.</p>
+    <div class="intercom">
+      <p class="intercom-display" data-intercom aria-live="polite">Premi un pulsante</p>
+      <ul>
+        <li><a class="bell mine" href="https://www.linkedin.com/in/alessio-cagnin">A. Cagnin</a></li>
+        <li><button type="button" class="bell" data-bell>Marco</button></li>
+        <li><button type="button" class="bell" data-bell>Il vicino con la tromba</button></li>
+        <li><button type="button" class="bell" data-bell>I bambini del cortile</button></li>
+        <li><button type="button" class="bell" data-bell>La mia Eco</button></li>
+        <li><button type="button" class="bell" data-bell>Progetto segreto</button></li>
+      </ul>
     </div>
-    <a class="button" href="https://www.linkedin.com/in/alessio-cagnin" rel="me">Scrivimi su LinkedIn</a>
   </div>
-  <button type="button" class="big-orb" data-snooze><span data-snooze-text aria-live="polite">Posticipa</span></button>
 </footer>
 
 <script type="application/json" id="texts">
 {
   "clock": {
-    "work": "Da me sono le {time}: la mia finestra è vuota perché sono al lavoro.",
-    "away": "Da me sono le {time}: la mia finestra è vuota, ma torno stanotte.",
-    "evening": "Da me sono le {time}: la finestra accesa è la mia, sto per cominciare.",
-    "night": "Da me sono le {time}: la finestra accesa è la mia.",
-    "asleep": "Da me sono le {time}: la finestra accesa è la mia, ma in teoria dormo.",
+    "time": "Da me sono le {h}:{m}.",
+    "timeOne": "Da me è l'1:{m}.",
+    "breakfast": "Caffè, poi altro caffè, poi lavoro.",
+    "work": "Sono al lavoro. Il bello comincia stanotte.",
+    "lunch": "Pausa pranzo. Ufficialmente non sto pensando a un nuovo progetto.",
+    "away": "Risparmio le energie per il turno di notte.",
+    "weekend": "È il weekend, quindi non sto lavorando. Almeno, così dico in giro.",
+    "evening": "Riscaldamento: il turno di notte sta per cominciare.",
+    "night": "Turno di notte in corso: la finestra accesa è la mia.",
+    "late": "Dovrei dormire, ma la finestra accesa è la mia.",
+    "asleep": "In teoria dormo. La finestra accesa dice altro.",
     "previewDay": "Di giorno la mia finestra è vuota: sono al lavoro.",
     "previewNight": "Di notte la finestra accesa è la mia."
   },
@@ -282,7 +299,38 @@
   "veil": ["Sotto il telo c'è un altro telo. Ti avevo avvisato.", "Ancora? È sempre un telo.", "Ok, sei insistente. Se hai un'idea su cosa possa fare, scrivimi."],
   "redacted": ["troppo piccolo anche per te", "no", "assolutamente no", "avevo detto non parliamone"],
   "oddsEnd": "Il 100% purtroppo non si può raggiungere: servirebbero infinite idee. Ci sto lavorando.",
-  "snooze": { "day": ["Altri cinque minuti", "Solo altri cinque", "Va bene, mi alzo"], "night": ["Un altro commit", "L'ultimo, giuro", "Va bene, dormo"] }
+  "neighbours": {
+    "some": "Hai svegliato cinque vicini. Si sono già lamentati con CondoMind.",
+    "all": "Hai svegliato tutto il palazzo: assemblea straordinaria tra dieci minuti."
+  },
+  "scraper": [
+    "Ecco, ti ha sentito. Adesso glielo devo dire io.",
+    "Ha smesso di raccogliere dati e fissa il muro.",
+    "Va bene, gli do un'altra settimana."
+  ],
+  "bells": [
+    "«Ci guardo dopo.»",
+    "«Come dice? Non la sento, sto provando.»",
+    "«Ancora cinque minuti!»",
+    "«Eco aim aL»",
+    "«Qui non c'è nessun progetto segreto.»"
+  ],
+  "lift": {
+    "label": "Piani della pagina",
+    "up": "Sali di un piano",
+    "down": "Scendi di un piano",
+    "ground": "T",
+    "alarm": "Allarme",
+    "here": "Ci sei già. L'ascensore ti giudica in silenzio.",
+    "top": "Più su c'è solo l'antenna.",
+    "bottom": "Più giù ci sono le cantine. Meglio di no.",
+    "alarms": [
+      "Niente panico: il tecnico sono io. Arrivo stanotte.",
+      "Ho capito, ho capito. Sto facendo il deploy.",
+      "Nel dubbio, le scale sono la rotellina del mouse."
+    ]
+  },
+  "awayTitle": "Torna, ho lasciato la luce accesa"
 }
 </script>
 

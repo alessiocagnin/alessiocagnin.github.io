@@ -13,7 +13,8 @@ function italianTime() {
   const hour = Number(parts.hour);
   return {
     hour,
-    label: `${parts.hour}:${parts.minute}`,
+    minute: parts.minute,
+    paddedHour: parts.hour,
     weekend: parts.weekday === 'Sat' || parts.weekday === 'Sun',
     scene: hour >= 7 && hour < 19 ? 'day' : 'night',
   };

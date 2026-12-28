@@ -16,13 +16,13 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <script src="assets/scene.js?v=3"></script>
-  <script src="assets/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <script src="assets/scene.js?v=4"></script>
+  <script src="assets/main.js?v=4" defer></script>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="top" data-floor="Penthouse">
   <nav class="wrap top" aria-label="Main">
     <span>Alessio Cagnin</span>
     <span class="top-links">
@@ -36,7 +36,7 @@
       <h1>I'm trying to be an indie hacker.</h1>
       <p class="lead">I'm Alessio, an engineer. By day I build AI agents, tools and automations for work. By night I do pretty much the same thing, but for myself.</p>
       <p>So far I've earned a little something from it. Mostly dark circles.</p>
-      <a class="button" href="#projects">See what I've made</a>
+      <a class="button" href="#condomind">See what I've made</a>
       <p class="clock"><span data-clock>At night, the lit window is mine.</span>
         <button type="button" class="text-button" data-toggle-scene hidden></button></p>
     </div>
@@ -70,9 +70,9 @@
   </div>
 </header>
 
-<main id="projects">
+<main>
 
-  <section class="band condomind">
+  <section class="band condomind" id="condomind" data-floor="CondoMind">
     <div class="wrap split">
       <div class="copy">
         <h2>CondoMind</h2>
@@ -94,7 +94,7 @@
     </div>
   </section>
 
-  <section class="band subduet">
+  <section class="band subduet" id="subduet" data-floor="SubDuet">
     <div class="wrap">
       <button type="button" class="screen" data-screen aria-label="Next line of the film">
         <span class="moon"></span>
@@ -115,7 +115,7 @@
     </div>
   </section>
 
-  <section class="band duality">
+  <section class="band duality" id="duality" data-floor="Duality">
     <div class="arena" data-arena>
       <span class="dot you"></span>
       <span class="dot echo"></span>
@@ -140,7 +140,7 @@
     </div>
   </section>
 
-  <section class="band wecoach">
+  <section class="band wecoach" id="wecoach" data-floor="WeCoach AI">
     <div class="wrap split flip">
       <div class="review">
         <div aria-live="polite">
@@ -163,7 +163,7 @@
     </div>
   </section>
 
-  <section class="band bench">
+  <section class="band bench" id="workbench" data-floor="Workbench">
     <div class="wrap">
       <h2>Still on the workbench</h2>
       <ul class="works">
@@ -172,15 +172,19 @@
           <p>It only runs on my computer for now, where it has a loyal community of one player.</p>
         </li>
         <li>
-          <h3>A scraper on Apify</h3>
-          <p>I'll probably abandon it. I just haven't found the right moment to tell it.</p>
+          <h3><button type="button" class="plain" data-scraper>A scraper on Apify</button></h3>
+          <p data-scraper-text aria-live="polite">I'll probably abandon it. I just haven't found the right moment to tell it.</p>
         </li>
         <li>
           <h3>The next tool</h3>
           <p>It starts as soon as I find the right idea. Everything else is ready, mostly the enthusiasm.</p>
         </li>
       </ul>
+    </div>
+  </section>
 
+  <section class="band bench secret" id="secret" data-floor="The storage room">
+    <div class="wrap">
       <div class="split block">
         <button type="button" class="veil" data-veil aria-label="Peek under the sheet">
           <svg viewBox="0 0 480 360" aria-hidden="true">
@@ -215,7 +219,7 @@
     </div>
   </section>
 
-  <section class="band odds">
+  <section class="band odds" id="odds" data-floor="The odds">
     <div class="wrap split">
       <div class="copy">
         <h2>Sooner or later, one will work</h2>
@@ -234,29 +238,42 @@
 
 </main>
 
-<footer class="closing">
-  <div class="wrap">
-    <div class="only-day">
-      <h2>It's daytime. Off to my real job.</h2>
-      <p class="lead">If you want to talk about AI, projects or ideas for the backlog, which clearly needs more, you'll find me on LinkedIn.</p>
+<footer class="closing" id="door" data-floor="Intercom">
+  <div class="wrap split">
+    <div class="copy">
+      <h2>If you're passing by, ring the bell</h2>
+      <p class="lead">To talk about AI or projects, or to donate an idea to the backlog, you'll find me on LinkedIn.</p>
+      <p>Or try the neighbours. You know them by now.</p>
+      <a class="button" href="https://www.linkedin.com/in/alessio-cagnin" rel="me">Message me on LinkedIn</a>
     </div>
-    <div class="only-night">
-      <h2>One more commit, then bed.</h2>
-      <p class="lead">If you want to talk about AI, projects or ideas for the backlog, which clearly needs more, you'll find me on LinkedIn. I might even reply right now.</p>
+    <div class="intercom">
+      <p class="intercom-display" data-intercom aria-live="polite">Press a button</p>
+      <ul>
+        <li><a class="bell mine" href="https://www.linkedin.com/in/alessio-cagnin">A. Cagnin</a></li>
+        <li><button type="button" class="bell" data-bell>Marco</button></li>
+        <li><button type="button" class="bell" data-bell>The trumpet neighbour</button></li>
+        <li><button type="button" class="bell" data-bell>The courtyard kids</button></li>
+        <li><button type="button" class="bell" data-bell>My Echo</button></li>
+        <li><button type="button" class="bell" data-bell>Secret project</button></li>
+      </ul>
     </div>
-    <a class="button" href="https://www.linkedin.com/in/alessio-cagnin" rel="me">Message me on LinkedIn</a>
   </div>
-  <button type="button" class="big-orb" data-snooze><span data-snooze-text aria-live="polite">Snooze</span></button>
 </footer>
 
 <script type="application/json" id="texts">
 {
   "clock": {
-    "work": "It's {time} here: my window is empty because I'm at work.",
-    "away": "It's {time} here: my window is empty, but I'll be back tonight.",
-    "evening": "It's {time} here: the lit window is mine, I'm about to start.",
-    "night": "It's {time} here: the lit window is mine.",
-    "asleep": "It's {time} here: the lit window is mine, but in theory I'm asleep.",
+    "time": "It's {h}:{m} here.",
+    "timeOne": "It's {h}:{m} here.",
+    "breakfast": "Coffee, then more coffee, then work.",
+    "work": "I'm at my day job. The good stuff starts tonight.",
+    "lunch": "Lunch break. Officially, I'm not thinking about a new project.",
+    "away": "I'm saving energy for the night shift.",
+    "weekend": "It's the weekend, so I'm not working. That's what I tell people, anyway.",
+    "evening": "Warming up: the night shift is about to start.",
+    "night": "Night shift in progress: the lit window is mine.",
+    "late": "I should be asleep, but the lit window is mine.",
+    "asleep": "In theory I'm asleep. The lit window says otherwise.",
     "previewDay": "By day my window is empty: I'm at work.",
     "previewNight": "At night, the lit window is mine."
   },
@@ -282,7 +299,38 @@
   "veil": ["There's another sheet under the sheet. I did warn you.", "Again? Still a sheet.", "OK, you're persistent. If you have an idea for what it could do, write to me."],
   "redacted": ["too small even for you", "no", "absolutely not", "I said let's not"],
   "oddsEnd": "Sadly, 100% is out of reach: it would take infinite ideas. I'm working on it.",
-  "snooze": { "day": ["Five more minutes", "Just five more", "Fine, I'm up"], "night": ["One more commit", "Last one, I swear", "Fine, going to bed"] }
+  "neighbours": {
+    "some": "You've woken five neighbours. They've already complained to CondoMind.",
+    "all": "You've woken the whole building: emergency residents' meeting in ten minutes."
+  },
+  "scraper": [
+    "Great, it heard you. Now I have to explain.",
+    "It stopped collecting data and is staring at the wall.",
+    "Fine, I'll give it another week."
+  ],
+  "bells": [
+    "“I'll look at it later.”",
+    "“Sorry, can't hear you, I'm practising.”",
+    "“Five more minutes!”",
+    "“ohcE yM”",
+    "“There is no secret project here.”"
+  ],
+  "lift": {
+    "label": "Page floors",
+    "up": "Go up one floor",
+    "down": "Go down one floor",
+    "ground": "G",
+    "alarm": "Alarm",
+    "here": "You're already here. The lift is judging you in silence.",
+    "top": "There's only the antenna above this.",
+    "bottom": "Below this it's just cellars. Better not.",
+    "alarms": [
+      "Don't panic: I'm also the lift engineer. I'll be there tonight.",
+      "All right, all right. I'm deploying.",
+      "If in doubt, the stairs are your scroll wheel."
+    ]
+  },
+  "awayTitle": "Come back, I left the light on"
 }
 </script>
 

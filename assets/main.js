@@ -8,16 +8,24 @@ const clock = $('[data-clock]');
 const sceneToggle = $('[data-toggle-scene]');
 let manualScene = false;
 
-function clockMode({ hour, weekend, scene }) {
-  if (scene === 'day') return !weekend && hour >= 9 && hour < 18 ? 'work' : 'away';
-  if (hour >= 4 && hour < 7) return 'asleep';
-  return hour >= 19 && hour < 21 ? 'evening' : 'night';
+let noticeUntil = 0;
+
+function clockMode({ hour, weekend }) {
+  if (hour < 4) return 'late';
+  if (hour < 7) return 'asleep';
+  if (hour >= 21) return 'night';
+  if (hour >= 19) return 'evening';
+  if (weekend) return 'weekend';
+  if (hour < 9) return 'breakfast';
+  if (hour === 13) return 'lunch';
+  return hour < 18 ? 'work' : 'away';
 }
 function updateScene() {
-  if (!manualScene) {
+  if (!manualScene && Date.now() > noticeUntil) {
     const now = italianTime();
+    const time = texts.clock[now.hour === 1 ? 'timeOne' : 'time'];
     page.dataset.scene = now.scene;
-    clock.textContent = texts.clock[clockMode(now)].replace('{time}', now.label);
+    clock.textContent = `${time.replace('{h}', now.paddedHour).replace('{m}', now.minute)} ${texts.clock[clockMode(now)]}`;
   }
   sceneToggle.textContent = texts.toggle[page.dataset.scene];
 }
@@ -26,8 +34,8 @@ function toggleScene() {
   manualScene = next !== italianTime().scene;
   page.dataset.scene = next;
   if (manualScene) clock.textContent = texts.clock[next === 'day' ? 'previewDay' : 'previewNight'];
+  noticeUntil = 0;
   updateScene();
-  resetSnooze();
 }
 sceneToggle.hidden = false;
 sceneToggle.addEventListener('click', toggleScene);
@@ -41,7 +49,14 @@ for (let row = 0; row < 6; row++) {
     const pane = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
     const attributes = { x: 63 + column * 88, y: 104 + row * 104, width: 42, height: 64 };
     for (const [name, value] of Object.entries(attributes)) pane.setAttribute(name, value);
-    pane.addEventListener('click', () => pane.classList.toggle('on'));
+    pane.addEventListener('click', () => {
+      pane.classList.toggle('on');
+      const awake = lights.querySelectorAll('.on').length;
+      const notice = awake === lights.children.length ? 'all' : awake === 5 ? 'some' : null;
+      if (!notice) return;
+      clock.textContent = texts.neighbours[notice];
+      noticeUntil = Date.now() + 10_000;
+    });
     lights.append(pane);
   }
 }
@@ -140,6 +155,11 @@ document.querySelectorAll('[data-redacted] li').forEach((item, index) => {
   });
 });
 
+let scraperStep = 0;
+$('[data-scraper]').addEventListener('click', () => {
+  $('[data-scraper-text]').textContent = texts.scraper[scraperStep++ % texts.scraper.length];
+});
+
 // Odds: probability that at least one of n ideas works, at 1% each.
 const slider = $('#ideas');
 function updateOdds() {
@@ -151,20 +171,88 @@ function updateOdds() {
 slider.addEventListener('input', updateOdds);
 updateOdds();
 
-// Closing: snooze the sun (or the moon).
-const bigOrb = $('[data-snooze]');
-const snoozeText = $('[data-snooze-text]');
-const snoozeLabel = snoozeText.textContent;
-let snoozeStep = 0;
-function resetSnooze() {
-  snoozeStep = 0;
-  bigOrb.style.setProperty('--sink', 0);
-  snoozeText.textContent = snoozeLabel;
+// Intercom: the neighbours answer.
+document.querySelectorAll('[data-bell]').forEach((bell, index) => {
+  bell.addEventListener('click', () => {
+    $('[data-intercom]').textContent = texts.bells[index];
+  });
+});
+
+// Lift: one button per section, plus up, down and alarm.
+const floors = [...document.querySelectorAll('[data-floor]')];
+const lift = document.createElement('nav');
+lift.className = 'lift';
+lift.setAttribute('aria-label', texts.lift.label);
+lift.innerHTML = `
+  <p class="lift-say" aria-live="polite"></p>
+  <span class="lift-display" aria-hidden="true"></span>
+  <button type="button" class="lift-up"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 8H1z"/></svg></button>
+  <ol></ol>
+  <button type="button" class="lift-down"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10L1 2h10z"/></svg></button>
+  <button type="button" class="lift-alarm"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1a3.5 3.5 0 0 0-3.500 3.500V7.500L1.500 9h9L9.500 7.500V4.500A3.500 3.500 0 0 0 6 1zM4.800 9.800h2.400a1.200 1.200 0 0 1-2.400 0z"/></svg></button>`;
+const say = lift.querySelector('.lift-say');
+let sayTimer;
+function liftSays(message) {
+  say.textContent = message;
+  say.classList.add('open');
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => say.classList.remove('open'), 4000);
 }
-bigOrb.addEventListener('click', () => {
-  if (snoozeStep === 3) return resetSnooze();
-  snoozeText.textContent = texts.snooze[page.dataset.scene][snoozeStep++];
-  bigOrb.style.setProperty('--sink', snoozeStep % 3);
+const floorName = (index) => (index === floors.length - 1 ? texts.lift.ground : String(floors.length - 1 - index));
+let currentFloor = 0;
+floors.forEach((section, index) => {
+  const item = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = `#${section.id}`;
+  link.textContent = floorName(index);
+  link.dataset.label = section.dataset.floor;
+  link.setAttribute('aria-label', section.dataset.floor);
+  link.addEventListener('click', () => {
+    if (index === currentFloor) liftSays(texts.lift.here);
+  });
+  item.append(link);
+  lift.querySelector('ol').append(item);
+});
+const floorLinks = [...lift.querySelectorAll('ol a')];
+function setFloor(index) {
+  floorLinks[currentFloor].removeAttribute('aria-current');
+  currentFloor = index;
+  floorLinks[index].setAttribute('aria-current', 'true');
+  lift.querySelector('.lift-display').textContent = floorName(index);
+}
+// Quick presses add up: each one starts from the floor the lift is already heading to.
+let destination = 0;
+let ridingUntil = 0;
+function ride(step) {
+  const target = (Date.now() < ridingUntil ? destination : currentFloor) + step;
+  if (!floors[target]) return liftSays(step < 0 ? texts.lift.top : texts.lift.bottom);
+  destination = target;
+  ridingUntil = Date.now() + 900;
+  floors[target].scrollIntoView();
+}
+for (const [name, action] of [['up', () => ride(-1)], ['down', () => ride(1)]]) {
+  const button = lift.querySelector(`.lift-${name}`);
+  button.setAttribute('aria-label', texts.lift[name]);
+  button.addEventListener('click', action);
+}
+let alarmStep = 0;
+const alarm = lift.querySelector('.lift-alarm');
+alarm.setAttribute('aria-label', texts.lift.alarm);
+alarm.addEventListener('click', () => liftSays(texts.lift.alarms[alarmStep++ % texts.lift.alarms.length]));
+document.body.append(lift);
+function updateFloor() {
+  const middle = innerHeight / 2;
+  const index = floors.findLastIndex((section) => section.getBoundingClientRect().top <= middle);
+  setFloor(Math.max(0, index));
+}
+updateFloor();
+addEventListener('scroll', updateFloor, { passive: true });
+addEventListener('resize', updateFloor);
+
+// The tab misses you.
+const pageTitle = document.title;
+document.addEventListener('visibilitychange', () => {
+  document.title = document.hidden ? texts.awayTitle : pageTitle;
 });
 
 updateScene();
