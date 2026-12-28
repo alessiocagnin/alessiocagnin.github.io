@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/scene.js"></script>
-  <script src="assets/main.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script src="assets/scene.js?v=3"></script>
+  <script src="assets/main.js?v=3" defer></script>
 </head>
 <body>
 
@@ -43,7 +43,7 @@
 
     <div class="scene">
       <button type="button" class="orb" data-orb aria-label="Switch between day and night"></button>
-      <svg class="building" viewBox="0 0 520 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <svg class="building" viewBox="0 0 520 640" aria-hidden="true">
         <defs>
           <pattern id="windows" x="40" y="90" width="88" height="104" patternUnits="userSpaceOnUse">
             <rect class="shutter" x="8" y="14" width="13" height="64"/>
@@ -56,8 +56,8 @@
         <path class="antenna" d="M96 60V8M76 18h40M82 30h28"/>
         <path class="wall" d="M380 60V26h46v34"/>
         <rect class="trim" x="26" y="58" width="468" height="16"/>
-        <rect class="wall" x="40" y="74" width="440" height="640"/>
-        <rect x="40" y="90" width="440" height="624" fill="url(#windows)"/>
+        <rect class="wall" x="40" y="74" width="440" height="3000"/>
+        <rect x="40" y="90" width="440" height="2912" fill="url(#windows)"/>
         <g data-lights></g>
         <g class="my-window">
           <rect x="327" y="208" width="42" height="64" fill="#ffcb47"/>
@@ -157,7 +157,7 @@
         <h2>WeCoach AI</h2>
         <p class="lead">An MVP for HR teams: it turns the free-form feedback colleagues write about each other into something useful.</p>
         <p>It gives objective scores, spots recurring patterns and prepares an overview for managers and HR. Each person gets their strengths and the areas worth working on. It cuts manual review time by over 95%.</p>
-        <p>I built it to apply for a job at WeRoad. They hired me, so it's had at least one satisfied user.</p>
+        <p>I built it to apply for a job. They hired me, so it's had at least one satisfied user.</p>
         <a class="button" data-check href="https://wecoach-ai.vercel.app">Try WeCoach AI</a>
       </div>
     </div>
@@ -232,28 +232,6 @@
     </div>
   </section>
 
-  <section class="band about">
-    <div class="wrap split">
-      <div class="copy">
-        <h2>Who lives behind that window</h2>
-        <p class="lead">An engineer: electronics first, control systems later. I also did research at the University of Padua, on digital twins of energy networks.</p>
-        <p>Before all this, I spent 14 years in athletics, sprinting and long jumping. I used to do my sprints on a track. Now I do them sitting down.</p>
-      </div>
-      <div class="jump">
-        <svg viewBox="0 0 560 250" aria-hidden="true">
-          <path class="lane" d="M0 200h250v50H0z"/>
-          <path class="sand" d="M250 200h310v50H250z"/>
-          <path class="board" d="M222 200h18v10h-18z"/>
-          <g class="athlete" data-athlete>
-            <circle cx="42" cy="118" r="11"/>
-            <path d="M39 132l-7 32M37 138l20 9 11-11M36 138l-18 11-9-9M32 164l20 11-3 23M32 164l-10 19-19 3"/>
-          </g>
-        </svg>
-        <p class="jump-row"><button type="button" class="button" data-jump>Jump</button> <span data-jump-result aria-live="polite"></span></p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="closing">
@@ -304,7 +282,6 @@
   "veil": ["There's another sheet under the sheet. I did warn you.", "Again? Still a sheet.", "OK, you're persistent. If you have an idea for what it could do, write to me."],
   "redacted": ["too small even for you", "no", "absolutely not", "I said let's not"],
   "oddsEnd": "Sadly, 100% is out of reach: it would take infinite ideas. I'm working on it.",
-  "jumps": ["Foul. It happens to the best ideas too.", "Foul, by a hair.", "Valid! Shame nobody was measuring."],
   "snooze": { "day": ["Five more minutes", "Just five more", "Fine, I'm up"], "night": ["One more commit", "Last one, I swear", "Fine, going to bed"] }
 }
 </script>

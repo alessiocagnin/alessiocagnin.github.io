@@ -151,30 +151,6 @@ function updateOdds() {
 slider.addEventListener('input', updateOdds);
 updateOdds();
 
-// About: long jump.
-const athlete = $('[data-athlete]');
-const jumpButton = $('[data-jump]');
-let jumpStep = 0;
-jumpButton.addEventListener('click', async () => {
-  jumpButton.disabled = true;
-  $('[data-jump-result]').textContent = '';
-  if (!reducedMotion) {
-    athlete.animate(
-      [
-        { transform: 'translate(0, 0)', easing: 'ease-in' },
-        { transform: 'translate(185px, 0)', offset: 0.45, easing: 'ease-out' },
-        { transform: 'translate(300px, -85px)', offset: 0.68, easing: 'ease-in' },
-        { transform: 'translate(410px, 8px)', offset: 0.88 },
-        { transform: 'translate(410px, 8px)' },
-      ],
-      { duration: 1700 },
-    );
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-  }
-  $('[data-jump-result]').textContent = texts.jumps[jumpStep++ % texts.jumps.length];
-  jumpButton.disabled = false;
-});
-
 // Closing: snooze the sun (or the moon).
 const bigOrb = $('[data-snooze]');
 const snoozeText = $('[data-snooze-text]');

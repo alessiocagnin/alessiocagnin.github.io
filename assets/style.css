@@ -116,7 +116,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 .hero-text p { max-width: 32em; }
 .clock { font-variant-numeric: tabular-nums; }
 
-.scene { position: relative; padding-top: 5.5rem; }
+.scene { position: relative; }
 .orb {
   position: absolute;
   top: 1.5rem;
@@ -130,7 +130,7 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   transition: background-color .7s, transform .3s ease-out;
 }
 .orb:hover { transform: translateY(-.5rem); }
-.building { position: relative; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.building { position: absolute; top: 5.5rem; left: 0; width: 100%; overflow: visible; pointer-events: none; }
 .building * { transition: fill .7s, stroke .7s; }
 .wall { fill: var(--wall); }
 .trim { fill: var(--trim); }
@@ -258,16 +258,6 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 .calc input { width: 100%; height: 2.75rem; margin: .25rem 0 0; accent-color: var(--ink); cursor: pointer; }
 .odds-note { min-height: 3.2em; font-weight: 600; }
 
-.about { --paper: #1c5547; --ink: #fdf1d8; }
-.jump svg { display: block; width: 100%; overflow: visible; }
-.lane { fill: #d65a3c; }
-.sand { fill: #efd39b; }
-.board { fill: #fff; }
-.athlete circle { fill: var(--ink); }
-.athlete path { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-.jump-row { display: flex; align-items: center; gap: 1.25rem; min-height: 3.5rem; margin-top: 1.5rem; }
-.jump-row .button { flex: none; }
-
 /* Closing: same sky as the hero */
 .closing {
   --ink: var(--sky-ink);
@@ -306,9 +296,9 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
   .hero-grid, .split, .works li { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 0; }
   .hero-text { padding-block: 2rem 2.5rem; }
-  .scene { padding-top: 4rem; }
+  .scene { height: 26rem; }
   .orb { width: 7rem; }
-  .building { height: 22rem; }
+  .building { top: 4rem; }
   .split.under { gap: 1.5rem; }
   .screen { aspect-ratio: 1.35; }
   .wecoach .copy { order: -1; }

@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/scene.js"></script>
-  <script src="../assets/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <script src="../assets/scene.js?v=3"></script>
+  <script src="../assets/main.js?v=3" defer></script>
 </head>
 <body>
 
@@ -43,7 +43,7 @@
 
     <div class="scene">
       <button type="button" class="orb" data-orb aria-label="Passa dal giorno alla notte e viceversa"></button>
-      <svg class="building" viewBox="0 0 520 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <svg class="building" viewBox="0 0 520 640" aria-hidden="true">
         <defs>
           <pattern id="windows" x="40" y="90" width="88" height="104" patternUnits="userSpaceOnUse">
             <rect class="shutter" x="8" y="14" width="13" height="64"/>
@@ -56,8 +56,8 @@
         <path class="antenna" d="M96 60V8M76 18h40M82 30h28"/>
         <path class="wall" d="M380 60V26h46v34"/>
         <rect class="trim" x="26" y="58" width="468" height="16"/>
-        <rect class="wall" x="40" y="74" width="440" height="640"/>
-        <rect x="40" y="90" width="440" height="624" fill="url(#windows)"/>
+        <rect class="wall" x="40" y="74" width="440" height="3000"/>
+        <rect x="40" y="90" width="440" height="2912" fill="url(#windows)"/>
         <g data-lights></g>
         <g class="my-window">
           <rect x="327" y="208" width="42" height="64" fill="#ffcb47"/>
@@ -157,7 +157,7 @@
         <h2>WeCoach AI</h2>
         <p class="lead">Un MVP per le risorse umane: trasforma i feedback scritti a ruota libera tra colleghi in qualcosa di utile.</p>
         <p>Dà punteggi oggettivi, riconosce i temi ricorrenti e prepara una panoramica per manager e HR. A ogni persona suggerisce i punti di forza e le aree su cui lavorare. Il tempo di revisione manuale scende di oltre il 95%.</p>
-        <p>L'ho costruito per candidarmi in WeRoad. Mi hanno assunto, quindi almeno un utente soddisfatto c'è stato.</p>
+        <p>L'ho costruito per candidarmi a un lavoro. Mi hanno assunto, quindi almeno un utente soddisfatto c'è stato.</p>
         <a class="button" data-check href="https://wecoach-ai.vercel.app">Prova WeCoach AI</a>
       </div>
     </div>
@@ -232,28 +232,6 @@
     </div>
   </section>
 
-  <section class="band about">
-    <div class="wrap split">
-      <div class="copy">
-        <h2>Chi abita a quella finestra</h2>
-        <p class="lead">Un ingegnere: elettronico prima, dei sistemi di controllo poi. Ho fatto anche ricerca all'Università di Padova, sui gemelli digitali delle reti energetiche.</p>
-        <p>Prima di tutto questo, per 14 anni ho fatto atletica: velocità e salto in lungo. Gli sprint li facevo davvero, in pista. Adesso li faccio da seduto.</p>
-      </div>
-      <div class="jump">
-        <svg viewBox="0 0 560 250" aria-hidden="true">
-          <path class="lane" d="M0 200h250v50H0z"/>
-          <path class="sand" d="M250 200h310v50H250z"/>
-          <path class="board" d="M222 200h18v10h-18z"/>
-          <g class="athlete" data-athlete>
-            <circle cx="42" cy="118" r="11"/>
-            <path d="M39 132l-7 32M37 138l20 9 11-11M36 138l-18 11-9-9M32 164l20 11-3 23M32 164l-10 19-19 3"/>
-          </g>
-        </svg>
-        <p class="jump-row"><button type="button" class="button" data-jump>Salta</button> <span data-jump-result aria-live="polite"></span></p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="closing">
@@ -304,7 +282,6 @@
   "veil": ["Sotto il telo c'è un altro telo. Ti avevo avvisato.", "Ancora? È sempre un telo.", "Ok, sei insistente. Se hai un'idea su cosa possa fare, scrivimi."],
   "redacted": ["troppo piccolo anche per te", "no", "assolutamente no", "avevo detto non parliamone"],
   "oddsEnd": "Il 100% purtroppo non si può raggiungere: servirebbero infinite idee. Ci sto lavorando.",
-  "jumps": ["Nullo. Succede anche alle idee migliori.", "Nullo di un soffio.", "Valido! Peccato che nessuno stesse misurando."],
   "snooze": { "day": ["Altri cinque minuti", "Solo altri cinque", "Va bene, mi alzo"], "night": ["Un altro commit", "L'ultimo, giuro", "Va bene, dormo"] }
 }
 </script>
