@@ -3,12 +3,20 @@ const $ = (selector) => document.querySelector(selector);
 const texts = JSON.parse($('#texts').textContent);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Changes a text and briefly highlights it, so the change gets noticed.
+function setText(element, text) {
+  const fresh = document.createElement('span');
+  fresh.className = 'fresh';
+  fresh.textContent = text;
+  element.replaceChildren(fresh);
+}
+
 // Easter eggs: each one found lights a window at the bottom of the page. Saved in this browser only.
 const eggIds = Object.keys(texts.eggs.list);
 const eggStore = 'easter-eggs';
 const visitStore = 'visited';
 // Some easter eggs take several steps, and count only once they're complete.
-const eggSteps = { building: 12, light: 3, chat: 3, film: 3, review: 2, scraper: 3, veil: 3, redacted: 4, alarm: 3, intercom: 5 };
+const eggSteps = { building: 12, light: 3, chat: 3, film: 3, review: 2, scraper: 3, veil: 3, redacted: 4, alarm: 3, ends: 2, intercom: 5 };
 const eggProgress = new Map();
 let foundEggs = new Set();
 try {
@@ -16,11 +24,11 @@ try {
 } catch {
   // Storage unavailable: the counter still works until the page is closed.
 }
-const eggToast = document.createElement('div');
-eggToast.className = 'egg-toast';
-eggToast.setAttribute('role', 'status');
-eggToast.innerHTML = '<span></span><span class="egg-bar" aria-hidden="true"></span>';
-document.body.append(eggToast);
+// What you see are the finales below. This text is for screen readers only.
+const eggStatus = document.createElement('p');
+eggStatus.className = 'egg-status';
+eggStatus.setAttribute('role', 'status');
+document.body.append(eggStatus);
 const eggText = $('[data-egg-text]');
 const eggWindows = eggIds.map((id, index) => {
   const pane = document.createElement('button');
@@ -29,11 +37,14 @@ const eggWindows = eggIds.map((id, index) => {
     const [name, hint] = texts.eggs.list[id];
     const values = { n: eggProgress.get(id), total: eggSteps[id] };
     const steps = eggProgress.has(id) ? ` (${fillEggText(texts.eggs.steps, values)})` : '';
-    eggText.textContent = foundEggs.has(id) ? `${name}.` : hint + steps;
+    setText(eggText, foundEggs.has(id) ? `${name}.` : hint + steps);
   });
   $('[data-egg-windows]').append(pane);
   return { id, index, pane };
 });
+const frontDoor = document.createElement('span');
+frontDoor.className = 'egg-door';
+$('[data-egg-windows]').append(frontDoor);
 const fillEggText = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 function showEggs() {
   const values = { n: foundEggs.size, total: eggIds.length };
@@ -55,33 +66,178 @@ function saveEggs() {
   }
   showEggs();
 }
-let eggTimer;
-function showToast(text, done, total) {
-  eggToast.firstElementChild.textContent = text;
-  const bar = eggToast.lastElementChild;
-  bar.hidden = total === 1;
-  bar.replaceChildren(...Array.from({ length: total }, (_, index) => {
-    const step = document.createElement('i');
-    if (index < done) step.className = 'done';
-    return step;
-  }));
-  eggToast.classList.add('open');
-  clearTimeout(eggTimer);
-  eggTimer = setTimeout(() => eggToast.classList.remove('open'), 4000);
+// Every easter egg ends in its own way, right where it happens.
+let touched;
+addEventListener('click', ({ target }) => { touched = target.closest?.('button, a, rect'); }, true);
+function move(element, frames, options) {
+  if (!element || reducedMotion) return;
+  return element.animate(frames, { duration: 900, easing: 'ease-in-out', ...options });
 }
+// Adds something that lives only as long as its animation.
+function prop(parent, className, content, frames, options) {
+  if (reducedMotion) return;
+  const element = document.createElement('span');
+  element.className = className;
+  element.setAttribute('aria-hidden', 'true');
+  element.innerHTML = content;
+  parent.append(element);
+  move(element, frames, { fill: 'both', ...options }).onfinish = () => element.remove();
+  return element;
+}
+function throwFrom(source, content, color, frames, options) {
+  const box = source.getBoundingClientRect();
+  const element = prop(document.body, 'flying', content, frames, options);
+  element?.style.setProperty('left', `${box.left + box.width / 2}px`);
+  element?.style.setProperty('top', `${box.top + box.height / 2}px`);
+  element?.style.setProperty('color', color);
+}
+const shake = (size) => ({ translate: ['0', `-${size}px`, `${size}px`, `-${size}px`, `${size}px`, '0'] });
+const finales = {
+  // Stars come off the sun, or the moon.
+  scene() {
+    const orb = $('[data-orb]');
+    move(orb, { scale: [1, 1.18, 0.94, 1] });
+    for (let i = 0; i < 9; i++) {
+      const angle = (i / 9) * 2 * Math.PI;
+      const [x, y] = [Math.cos(angle) * 170, Math.sin(angle) * 170];
+      throwFrom(orb, '✦', i % 2 ? '#ffffff' : '#ffcb47', [
+        { translate: '0 0', scale: 0 },
+        { translate: `${x * 0.8}px ${y * 0.8}px`, scale: 1.2, opacity: 1, offset: 0.5 },
+        { translate: `${x}px ${y}px`, scale: 0, rotate: '120deg', opacity: 0 },
+      ], { duration: 1500, easing: 'ease-out' });
+    }
+  },
+  // The neighbour throws a slipper.
+  neighbours() {
+    throwFrom(touched, '<svg viewBox="0 0 40 20" width="46"><path fill="#ff8c78" d="M2 15q0-4 8-4h20q8 0 8 4t-6 4H8q-6 0-6-4z"/><path fill="#b92b27" d="M17 12q2-10 12-9 7 1 7 9z"/></svg>', '', [
+      { translate: '0 0', scale: 0.4, easing: 'ease-out' },
+      { translate: '-90px -80px', scale: 1.2, rotate: '-260deg', offset: 0.35, easing: 'ease-in' },
+      { translate: '-210px 100vh', scale: 1.5, rotate: '-900deg' },
+    ], { duration: 1700, delay: 250 });
+  },
+  // Everyone stamps their feet.
+  building() {
+    move($('.building'), { translate: ['0 0', '0 -14px', '0 0'] }, { duration: 260, iterations: 5, delay: 500 });
+  },
+  // The resident falls asleep.
+  chat() {
+    for (let i = 0; i < 4; i++) {
+      throwFrom($('[data-chat]'), 'z', '#15130a', [
+        { translate: '0 0', scale: 0.5, opacity: 0 },
+        { translate: '25px -50px', scale: 1, opacity: 1, offset: 0.35 },
+        { translate: '15px -100px', scale: 1.4, opacity: 1, offset: 0.7 },
+        { translate: '50px -150px', scale: 1.8, opacity: 0 },
+      ], { duration: 2200, delay: 700 + i * 450 });
+    }
+  },
+  // The picture closes in a circle, like in old films.
+  film() {
+    prop($('[data-screen]'), 'iris', '', [{ width: '130%' }, { width: '14%', offset: 0.35 }, { width: '14%', offset: 0.5 }, { width: '0%', offset: 0.6 }, { width: '0%', offset: 0.75 }, { width: '130%' }], { duration: 3000, delay: 1300 });
+  },
+  // Two shock waves, one per dimension.
+  echo() {
+    ['#35dcf5', '#ff58bd', '#ffffff'].forEach((color, i) => {
+      const ring = prop($('[data-arena]'), 'ring', '', [{ scale: 0, opacity: 1 }, { scale: 1, opacity: 0 }], { duration: 1300, delay: i * 180, easing: 'ease-out' });
+      ring?.style.setProperty('border-color', color);
+    });
+  },
+  // The score can't make up its mind.
+  review() {
+    if (reducedMotion) return;
+    const score = $('[data-score]');
+    const separator = page.lang === 'it' ? ',' : '.';
+    const rolling = setInterval(() => { score.textContent = `${Math.floor(Math.random() * 10)}${separator}${Math.floor(Math.random() * 10)}`; }, 70);
+    setTimeout(() => {
+      clearInterval(rolling);
+      score.textContent = texts.reviews[reviewStep][3];
+      move(score, { scale: [1, 1.35, 1] }, { duration: 400 });
+    }, 1300);
+  },
+  // The scraper runs away, then thinks better of it.
+  scraper() {
+    move($('[data-scraper]'), [
+      { translate: '0' }, { translate: '14px', offset: 0.15 },
+      { translate: '-100vw', offset: 0.4 }, { translate: '-100vw', offset: 0.65 },
+      { translate: '0' },
+    ], { duration: 2600, delay: 500 });
+  },
+  // The sheet flies off. Another one drops in its place.
+  veil() {
+    move($('.cloth'), [
+      { translate: '0 0', opacity: 1 }, { translate: '60px -330px', rotate: '25deg', opacity: 0, offset: 0.35 },
+      { translate: '0 -330px', rotate: '0deg', opacity: 0, offset: 0.55 }, { translate: '0 0', opacity: 1, offset: 0.8 },
+      { translate: '0 -14px', offset: 0.88 }, { translate: '0 0', opacity: 1 },
+    ], { duration: 2300, delay: 500 });
+  },
+  // The bars come loose, one after the other.
+  redacted() {
+    document.querySelectorAll('[data-redacted] button').forEach((bar, i) => {
+      bar.style.transformOrigin = '0 0';
+      move(bar, { rotate: ['0deg', '13deg', '5deg', '10deg', '8deg', '8deg', '0deg'] }, { duration: 1800, delay: 300 + i * 140 });
+    });
+  },
+  // 99% stretches as far as it can to reach 100.
+  odds() {
+    const number = $('[data-odds]');
+    number.style.transformOrigin = '0 100%';
+    move(number, { scale: ['1 1', '1 1.22', '1.02 1.25', '1 1.21', '1.02 1.26', '1.06 .7', '1 1.06', '1 1'] }, { duration: 1900 });
+  },
+  // The whole lift rattles.
+  alarm() {
+    move($('.lift'), { translate: ['0', '-7px 3px', '5px -4px', '-6px -2px', '6px 4px', '0'] }, { duration: 320, iterations: 4 });
+    move($('.lift'), { backgroundColor: ['#1d2226', '#a3261b', '#1d2226'] }, { duration: 640, iterations: 2 });
+  },
+  // The lift judges you, in silence.
+  here() {
+    const display = $('.lift-display');
+    display.textContent = '¬¬';
+    setTimeout(() => { display.textContent = floorName(currentFloor); }, 2200);
+    move($('.lift'), shake(4), { duration: 1600, delay: 200 });
+  },
+  // Past the last stop: it leaves through the roof and comes back from below.
+  ends() {
+    move($('.lift'), [
+      { translate: '0 0' }, { translate: '0 14px', offset: 0.12, easing: 'ease-in' },
+      { translate: '0 -120vh', offset: 0.42, easing: 'steps(1)' }, { translate: '0 120vh', offset: 0.55, easing: 'ease-out' },
+      { translate: '0 -10px', offset: 0.92 }, { translate: '0 0' },
+    ], { duration: 2400, delay: 1500 });
+  },
+  // The neighbours all play together.
+  intercom() {
+    document.querySelectorAll('.bell').forEach((bell, i) => {
+      move(bell, shake(5), { duration: 350, delay: 250 + i * 110, iterations: 2 });
+    });
+    for (let i = 0; i < 9; i++) {
+      const x = (i - 4) * 45;
+      throwFrom($('[data-intercom]'), i % 2 ? '♪' : '♫', i % 3 ? '#b92b27' : '#1d2226', [
+        { translate: '0 0', scale: 0.4, opacity: 0 },
+        { translate: `${x * 0.6}px -80px`, scale: 1.2, rotate: '-15deg', opacity: 1, offset: 0.4 },
+        { translate: `${x}px -190px`, scale: 1, rotate: '20deg', opacity: 0 },
+      ], { duration: 1700, delay: 250 + i * 130, easing: 'ease-out' });
+    }
+  },
+  // The light comes back on.
+  tab() {
+    prop(document.body, 'dark', '', [{ opacity: 0.85 }, { opacity: 0.85, offset: 0.3 }, { opacity: 0.25, offset: 0.4 }, { opacity: 0.7, offset: 0.52 }, { opacity: 0 }], { duration: 1500 });
+  },
+};
 function foundEgg(id, done = 1) {
   const total = eggSteps[id] ?? 1;
-  if (foundEggs.has(id) || done < 1) return;
+  if (foundEggs.has(id) || done <= (eggProgress.get(id) ?? 0)) return;
   if (done < total) {
     eggProgress.set(id, done);
     showEggs();
-    showToast(`${texts.eggs.more} (${fillEggText(texts.eggs.steps, { n: done, total })})`, done, total);
+    // Not over yet: a moment later, what was clicked fidgets as if it had more to say.
+    const fidgeting = touched?.closest('[data-redacted] p')?.querySelectorAll('button') ?? [touched];
+    if (id !== 'light') for (const element of fidgeting) move(element, shake(3), { duration: 450, delay: 650 });
     return;
   }
   eggProgress.delete(id);
   foundEggs.add(id);
   saveEggs();
-  showToast(fillEggText(texts.eggs.toast, { n: foundEggs.size, total: eggIds.length, name: texts.eggs.list[id][0] }), total, total);
+  // Nothing for my light: that it stays off is the ending.
+  finales[id]?.();
+  eggStatus.textContent = fillEggText(texts.eggs.toast, { n: foundEggs.size, total: eggIds.length, name: texts.eggs.list[id][0] });
 }
 // Starting over also puts everything on the page back in place.
 $('[data-egg-reset]').addEventListener('click', () => {
@@ -104,13 +260,41 @@ try {
   // See above.
 }
 
+// Hero: what an indie hacker is. Shown while hovering, or until the next click.
+const term = $('[data-term]');
+let termHovered = false;
+let termPinned = false;
+function showDefinition() {
+  const open = termHovered || termPinned;
+  $('[data-definition]').hidden = !open;
+  term.setAttribute('aria-expanded', open);
+}
+for (const type of ['pointerenter', 'pointerleave']) {
+  term.addEventListener(type, ({ pointerType }) => {
+    termHovered = type === 'pointerenter' && pointerType === 'mouse';
+    showDefinition();
+  });
+}
+document.addEventListener('click', ({ target }) => {
+  termPinned = target === term && !termPinned;
+  showDefinition();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') termHovered = termPinned = false;
+  else if (event.target === term && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    termPinned = !termPinned;
+  } else return;
+  showDefinition();
+});
+
 // Hero: the scene follows the time in Italy until the visitor changes it.
 const clock = $('[data-clock]');
 let manualScene = false;
 
 let noticeUntil = 0;
 function notice(text) {
-  clock.textContent = text;
+  setText(clock, text);
   noticeUntil = Date.now() + 8000;
 }
 
@@ -139,6 +323,7 @@ function toggleScene() {
   if (manualScene) clock.textContent = texts.clock[next === 'day' ? 'previewDay' : 'previewNight'];
   noticeUntil = 0;
   updateScene();
+  setText(clock, clock.textContent);
   foundEgg('scene');
 }
 $('[data-orb]').addEventListener('click', toggleScene);
@@ -195,7 +380,7 @@ const chatInput = $('[data-chat]');
 let chatStep = 0;
 function addMessage(text, side) {
   const message = document.createElement('p');
-  message.className = `msg ${side}`;
+  message.className = `msg new ${side}`;
   message.textContent = text;
   messages.append(message);
   while (messages.children.length > 4) messages.firstElementChild.remove();
@@ -206,7 +391,7 @@ chatInput.addEventListener('click', () => {
   addMessage(answer, 'out');
   foundEgg('chat', chatStep);
   if (chatStep === texts.chat.length) {
-    chatInput.textContent = texts.chatEnd;
+    setText(chatInput, texts.chatEnd);
     chatInput.disabled = true;
   }
 });
@@ -237,9 +422,10 @@ function followPointer(event) {
   const box = arena.getBoundingClientRect();
   lastPointer = performance.now();
   const met = moveDots(event.clientX - box.left, event.clientY - box.top) < 44;
+  const alreadyMet = arena.classList.contains('met');
   arena.classList.toggle('met', met);
-  if (!met) return;
-  $('[data-hint]').textContent = texts.met;
+  if (!met || alreadyMet) return;
+  setText($('[data-hint]'), texts.met);
   foundEgg('echo');
 }
 arena.addEventListener('pointermove', followPointer);
@@ -277,7 +463,7 @@ const veil = $('[data-veil]');
 let veilStep = 0;
 let veilTimer;
 veil.addEventListener('click', () => {
-  $('[data-veil-text]').textContent = texts.veil[Math.min(veilStep++, texts.veil.length - 1)];
+  setText($('[data-veil-text]'), texts.veil[Math.min(veilStep++, texts.veil.length - 1)]);
   veil.classList.add('peek');
   foundEgg('veil', veilStep);
   clearTimeout(veilTimer);
@@ -285,15 +471,18 @@ veil.addEventListener('click', () => {
 });
 const poked = new Set();
 document.querySelectorAll('[data-redacted] li').forEach((item, index) => {
-  item.querySelector('button').addEventListener('click', () => {
-    item.querySelector('span').textContent = texts.redacted[index];
-    foundEgg('redacted', poked.add(index).size);
-  });
+  // A sentence can have more than one bar: they work as one.
+  for (const bar of item.querySelectorAll('button')) {
+    bar.addEventListener('click', () => {
+      setText(item.querySelector('span'), texts.redacted[index]);
+      foundEgg('redacted', poked.add(index).size);
+    });
+  }
 });
 
 let scraperStep = 0;
 $('[data-scraper]').addEventListener('click', () => {
-  $('[data-scraper-text]').textContent = texts.scraper[scraperStep++ % texts.scraper.length];
+  setText($('[data-scraper-text]'), texts.scraper[scraperStep++ % texts.scraper.length]);
   foundEgg('scraper', scraperStep);
 });
 
@@ -303,7 +492,9 @@ function updateOdds() {
   const ideas = Number(slider.value);
   $('[data-odds]').textContent = `${Math.min(99, Math.round((1 - 0.99 ** ideas) * 100))}%`;
   $('[data-count]').textContent = ideas;
-  $('[data-odds-note]').textContent = slider.value === slider.max ? texts.oddsEnd : '';
+  slider.style.setProperty('--fill', (ideas - slider.min) / (slider.max - slider.min));
+  const note = slider.value === slider.max ? texts.oddsEnd : '';
+  if ($('[data-odds-note]').textContent !== note) setText($('[data-odds-note]'), note);
 }
 slider.addEventListener('input', () => {
   updateOdds();
@@ -338,7 +529,7 @@ function liftSays(message) {
   say.textContent = message;
   say.classList.add('open');
   clearTimeout(sayTimer);
-  sayTimer = setTimeout(() => say.classList.remove('open'), 4000);
+  sayTimer = setTimeout(() => say.classList.remove('open'), 3500);
 }
 function alreadyHere() {
   liftSays(texts.lift.here);
@@ -371,9 +562,14 @@ function setFloor(index) {
 // Quick presses add up: each one starts from the floor the lift is already heading to.
 let destination = 0;
 let ridingUntil = 0;
+const endsReached = new Set();
 function ride(step) {
   const target = (Date.now() < ridingUntil ? destination : currentFloor) + step;
-  if (!floors[target]) return liftSays(step < 0 ? texts.lift.top : texts.lift.bottom);
+  if (!floors[target]) {
+    liftSays(step < 0 ? texts.lift.top : texts.lift.bottom);
+    foundEgg('ends', endsReached.add(step).size);
+    return;
+  }
   destination = target;
   ridingUntil = Date.now() + 900;
   floors[target].scrollIntoView();

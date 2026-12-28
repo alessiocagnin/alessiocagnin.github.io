@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=6">
-  <script src="assets/scene.js?v=6"></script>
-  <script src="assets/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=15">
+  <script src="assets/scene.js?v=15"></script>
+  <script src="assets/main.js?v=15" defer></script>
 </head>
 <body>
 
@@ -33,9 +33,16 @@
 
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>I'm trying to be an indie hacker.</h1>
-      <p class="lead">I'm Alessio, an engineer. By day I build AI agents, tools and automations for work. By night I do pretty much the same thing, but for myself.</p>
-      <p>So far I've earned a little something from it. Mostly dark circles.</p>
+      <h1>I'm trying to be an <span class="term" role="button" tabindex="0" aria-expanded="false" aria-controls="definition" data-term>indie hacker</span>.</h1>
+      <div class="intro">
+        <p class="lead">I'm Alessio, an engineer. By day I build AI agents, tools and automations for work. By night I do pretty much the same thing, but for myself.</p>
+        <p>So far I've earned a little something from it. Mostly dark circles.</p>
+        <div class="definition" id="definition" role="note" data-definition hidden>
+          <p><strong>indie hacker</strong> <em>noun</em></p>
+          <p>Someone who builds and launches digital products on their own, without investors, hoping they'll pay the bills one day.</p>
+          <p class="related"><em>Synonyms:</em> optimist, one-person band.<br><em>Antonyms:</em> free weekend, business plan.</p>
+        </div>
+      </div>
       <a class="button" href="#condomind">See what I've made</a>
       <p class="clock"><span data-clock>At night, the lit window is mine.</span></p>
     </div>
@@ -182,17 +189,23 @@
     </div>
   </section>
 
-  <section class="band bench secret" id="secret" data-floor="The storage room">
+  <section class="band bench storage" id="secret" data-floor="The storage room">
     <div class="wrap">
       <div class="split block">
         <button type="button" class="veil" data-veil aria-label="Peek under the sheet">
-          <svg viewBox="0 0 480 360" aria-hidden="true">
-            <path class="plinth" d="M110 290h260v70H110z"/>
-            <path class="plinth-top" d="M94 274h292v20H94z"/>
-            <path class="under-veil" d="M152 274c4-70 22-128 60-142 30-11 78-8 98 22 20 32 18 82 22 120z"/>
+          <svg viewBox="0 0 480 420" aria-hidden="true">
+            <circle class="spotlight" cx="240" cy="200" r="190"/>
+            <ellipse class="floor-shadow" cx="240" cy="409" rx="190" ry="9"/>
+            <path class="plinth" d="M116 300h248v96H116z"/>
+            <path class="plinth-top" d="M96 286h288v18H96zM100 392h280v16H100z"/>
+            <rect class="plaque" x="204" y="348" width="72" height="30" rx="3"/>
+            <text class="plaque-text" x="240" y="371" text-anchor="middle">?</text>
+            <path class="under-veil" d="M118 292C134 230 150 180 166 150 180 110 200 88 226 84c28 0 40 34 66 46 34 10 44 70 68 162z"/>
+            <path class="under-fold" d="M212 92c-24 60-40 130-46 200h16c4-70 14-140 30-200zM250 100c6 60 16 130 18 192h16c-6-70-16-140-34-192z"/>
             <g class="cloth">
-              <path class="cloth-main" d="M118 282c14-60 18-150 74-176 26-12 50 6 78-4 44-14 76 20 84 72 6 40 6 74 16 108-14 8-24-6-38 0s-26 8-40 0-28-6-42 0-28 8-44 0-28-6-42 0-30 8-46 0z"/>
-              <path class="cloth-fold" d="M196 122c-18 44-22 96-30 146M262 116c6 50-4 98 2 150M322 136c10 42 8 86 18 130"/>
+              <path class="cloth-main" d="M88 320C108 270 120 214 138 168 150 136 168 96 206 72c16-12 38-12 52 2 18 18 24 38 42 46 22 6 40 20 50 52 12 44 22 100 44 148q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0z"/>
+              <path class="cloth-light" d="M196 92C164 150 134 250 122 320q6 8 12 8C148 250 170 160 196 92zM244 70c0 80 0 170-3 259q9 2 13-3c2-86 0-176-10-256zM292 118c10 62 18 132 17 211q9 1 13-3c-4-76-16-156-30-208z"/>
+              <path class="cloth-fold" d="M206 78C176 130 150 230 139 329q9 2 17-9C168 240 184 150 206 78zM232 70c-10 80-20 170-25 259q9 2 17-9c6-80 10-170 8-250zM262 84c0 76 10 166 13 245q9 2 17-9c-4-70-18-170-30-236zM306 124c14 56 28 136 37 205q9 2 17-9c-12-60-32-150-54-196z"/>
             </g>
           </svg>
         </button>
@@ -209,10 +222,10 @@
           <p class="lead">This isn't quite everything. Some projects are too small to go public. Others I'm simply too embarrassed to show.</p>
         </div>
         <ul class="redacted" data-redacted>
-          <li><button type="button" style="width:42%" aria-label="Redacted project 1"></button><span aria-live="polite">too small</span></li>
-          <li><button type="button" style="width:54%" aria-label="Redacted project 2"></button><span aria-live="polite">embarrassing</span></li>
-          <li><button type="button" style="width:32%" aria-label="Redacted project 3"></button><span aria-live="polite">very embarrassing</span></li>
-          <li><button type="button" style="width:48%" aria-label="Redacted project 4"></button><span aria-live="polite">let's not</span></li>
+          <li><p>An app for <button type="button" style="width:6em" aria-label="Redacted word 1"></button></p><span aria-live="polite">too small</span></li>
+          <li><p>A bot that <button type="button" style="width:4em" aria-label="Redacted word 2"></button> your <button type="button" tabindex="-1" aria-hidden="true" style="width:5em"></button></p><span aria-live="polite">embarrassing</span></li>
+          <li><p>A website where <button type="button" style="width:7em" aria-label="Redacted word 3"></button></p><span aria-live="polite">very embarrassing</span></li>
+          <li><p><button type="button" style="width:5em" aria-label="Redacted word 4"></button>, but with AI</p><span aria-live="polite">let's not</span></li>
         </ul>
       </div>
     </div>
@@ -297,7 +310,7 @@
   "reviews": [
     ["“Marco is brilliant. But when he says he'll look at it later, later never comes.”", "Brilliant", "His definition of “later”", "3.8"],
     ["“Giulia fixes everything in ten minutes. Then takes two days to tell you about it.”", "Speed", "Brevity", "4.1"],
-    ["“Alessio is always available. Even at 3 am. Especially at 3 am.”", "Availability", "Availability", "3.9"]
+    ["“Alessio always has a new idea. Even halfway through the old one. Especially halfway through the old one.”", "Initiative", "Initiative", "3.9"]
   ],
   "veil": ["There's another sheet under the sheet. I did warn you.", "Again? Still a sheet.", "OK, you're persistent. If you have an idea for what it could do, write to me."],
   "redacted": ["too small even for you", "no", "absolutely not", "I said let's not"],
@@ -336,7 +349,7 @@
     "top": "There's only the antenna above this.",
     "bottom": "Below this it's just cellars. Better not.",
     "alarms": [
-      "Don't panic: I'm also the lift engineer. I'll be there tonight.",
+      "Don't panic: I'm the technician. Actually, maybe panic a little.",
       "All right, all right. I'm deploying.",
       "If in doubt, the stairs are your scroll wheel."
     ]
@@ -344,7 +357,6 @@
   "eggs": {
     "count": "Easter eggs found: {n} of {total}.",
     "toast": "Easter egg {n} of {total}: {name}",
-    "more": "Easter egg in progress: keep going, there's more",
     "steps": "{n} of {total}",
     "intro": "Every dark window is a hint.",
     "done": "All of them! You've officially spent more time on this site than I have.",
@@ -379,7 +391,7 @@
         "There's one spot in Duality where the two entities meet."
       ],
       "review": [
-        "The 3 am colleague",
+        "Taking initiative",
         "WeCoach has read about me too. Go through the colleagues."
       ],
       "scraper": [
@@ -392,7 +404,7 @@
       ],
       "redacted": [
         "Nosy",
-        "The black bars aren't just decoration. None of the four."
+        "Some words in the storage room are redacted. Try to peek."
       ],
       "odds": [
         "Almost 100%",
@@ -402,17 +414,15 @@
         "False alarm",
         "The lift has a red button. Once isn't enough."
       ],
-      "here": [
-        "Already here",
-        "Try taking the lift to the floor you're on."
-      ],
+      "here": ["Already here","Try taking the lift to the floor you're on."],
+      "ends": ["End of the line","Can the lift go above the top floor? And below the ground floor?"],
       "intercom": [
         "Rang them all",
-        "Ring every bell on the intercom except mine. Yes, the secret project too."
+        "Ring the bells on the intercom."
       ],
       "tab": [
         "I missed you",
-        "Go to another tab, or close the page. Then come back."
+        "Try leaving, then coming back."
       ]
     }
   },

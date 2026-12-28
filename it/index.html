@@ -16,9 +16,9 @@
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/style.css?v=6">
-  <script src="../assets/scene.js?v=6"></script>
-  <script src="../assets/main.js?v=6" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=15">
+  <script src="../assets/scene.js?v=15"></script>
+  <script src="../assets/main.js?v=15" defer></script>
 </head>
 <body>
 
@@ -33,9 +33,16 @@
 
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>Sto provando a fare l'indie hacker.</h1>
-      <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni per lavoro. Di notte faccio più o meno la stessa cosa, ma per conto mio.</p>
-      <p>Finora ci ho guadagnato qualcosina. Soprattutto occhiaie.</p>
+      <h1>Sto provando a fare l'<span class="term" role="button" tabindex="0" aria-expanded="false" aria-controls="definition" data-term>indie hacker</span>.</h1>
+      <div class="intro">
+        <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni per lavoro. Di notte faccio più o meno la stessa cosa, ma per conto mio.</p>
+        <p>Finora ci ho guadagnato qualcosina. Soprattutto occhiaie.</p>
+        <div class="definition" id="definition" role="note" data-definition hidden>
+          <p><strong>indie hacker</strong> <em>sostantivo</em></p>
+          <p>Chi crea e lancia prodotti digitali da solo, senza investitori, sperando che un giorno bastino a pagare le bollette.</p>
+          <p class="related"><em>Sinonimi:</em> ottimista, tuttofare.<br><em>Contrari:</em> weekend libero, business plan.</p>
+        </div>
+      </div>
       <a class="button" href="#condomind">Guarda cosa ho combinato</a>
       <p class="clock"><span data-clock>Di notte, la finestra accesa è la mia.</span></p>
     </div>
@@ -182,17 +189,23 @@
     </div>
   </section>
 
-  <section class="band bench secret" id="secret" data-floor="Il ripostiglio">
+  <section class="band bench storage" id="secret" data-floor="Il ripostiglio">
     <div class="wrap">
       <div class="split block">
         <button type="button" class="veil" data-veil aria-label="Sbircia sotto il telo">
-          <svg viewBox="0 0 480 360" aria-hidden="true">
-            <path class="plinth" d="M110 290h260v70H110z"/>
-            <path class="plinth-top" d="M94 274h292v20H94z"/>
-            <path class="under-veil" d="M152 274c4-70 22-128 60-142 30-11 78-8 98 22 20 32 18 82 22 120z"/>
+          <svg viewBox="0 0 480 420" aria-hidden="true">
+            <circle class="spotlight" cx="240" cy="200" r="190"/>
+            <ellipse class="floor-shadow" cx="240" cy="409" rx="190" ry="9"/>
+            <path class="plinth" d="M116 300h248v96H116z"/>
+            <path class="plinth-top" d="M96 286h288v18H96zM100 392h280v16H100z"/>
+            <rect class="plaque" x="204" y="348" width="72" height="30" rx="3"/>
+            <text class="plaque-text" x="240" y="371" text-anchor="middle">?</text>
+            <path class="under-veil" d="M118 292C134 230 150 180 166 150 180 110 200 88 226 84c28 0 40 34 66 46 34 10 44 70 68 162z"/>
+            <path class="under-fold" d="M212 92c-24 60-40 130-46 200h16c4-70 14-140 30-200zM250 100c6 60 16 130 18 192h16c-6-70-16-140-34-192z"/>
             <g class="cloth">
-              <path class="cloth-main" d="M118 282c14-60 18-150 74-176 26-12 50 6 78-4 44-14 76 20 84 72 6 40 6 74 16 108-14 8-24-6-38 0s-26 8-40 0-28-6-42 0-28 8-44 0-28-6-42 0-30 8-46 0z"/>
-              <path class="cloth-fold" d="M196 122c-18 44-22 96-30 146M262 116c6 50-4 98 2 150M322 136c10 42 8 86 18 130"/>
+              <path class="cloth-main" d="M88 320C108 270 120 214 138 168 150 136 168 96 206 72c16-12 38-12 52 2 18 18 24 38 42 46 22 6 40 20 50 52 12 44 22 100 44 148q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0q-17 18-34 0z"/>
+              <path class="cloth-light" d="M196 92C164 150 134 250 122 320q6 8 12 8C148 250 170 160 196 92zM244 70c0 80 0 170-3 259q9 2 13-3c2-86 0-176-10-256zM292 118c10 62 18 132 17 211q9 1 13-3c-4-76-16-156-30-208z"/>
+              <path class="cloth-fold" d="M206 78C176 130 150 230 139 329q9 2 17-9C168 240 184 150 206 78zM232 70c-10 80-20 170-25 259q9 2 17-9c6-80 10-170 8-250zM262 84c0 76 10 166 13 245q9 2 17-9c-4-70-18-170-30-236zM306 124c14 56 28 136 37 205q9 2 17-9c-12-60-32-150-54-196z"/>
             </g>
           </svg>
         </button>
@@ -209,10 +222,10 @@
           <p class="lead">Qui non c'è proprio tutto. Alcuni progetti sono troppo piccoli per essere pubblici. Di altri, semplicemente, mi vergogno.</p>
         </div>
         <ul class="redacted" data-redacted>
-          <li><button type="button" style="width:42%" aria-label="Progetto censurato 1"></button><span aria-live="polite">troppo piccolo</span></li>
-          <li><button type="button" style="width:54%" aria-label="Progetto censurato 2"></button><span aria-live="polite">mi vergogno</span></li>
-          <li><button type="button" style="width:32%" aria-label="Progetto censurato 3"></button><span aria-live="polite">mi vergogno molto</span></li>
-          <li><button type="button" style="width:48%" aria-label="Progetto censurato 4"></button><span aria-live="polite">non parliamone</span></li>
+          <li><p>Un'app per <button type="button" style="width:6em" aria-label="Parola censurata 1"></button></p><span aria-live="polite">troppo piccola</span></li>
+          <li><p>Un bot che <button type="button" style="width:4em" aria-label="Parola censurata 2"></button> i <button type="button" tabindex="-1" aria-hidden="true" style="width:5em"></button></p><span aria-live="polite">mi vergogno</span></li>
+          <li><p>Un sito dove <button type="button" style="width:7em" aria-label="Parola censurata 3"></button></p><span aria-live="polite">mi vergogno molto</span></li>
+          <li><p><button type="button" style="width:5em" aria-label="Parola censurata 4"></button>, ma con l'AI</p><span aria-live="polite">non parliamone</span></li>
         </ul>
       </div>
     </div>
@@ -297,10 +310,10 @@
   "reviews": [
     ["«Marco è bravissimo. Ma quando dice che ci guarda dopo, quel dopo non arriva mai.»", "Bravissimo", "La definizione di «dopo»", "3,8"],
     ["«Giulia risolve tutto in dieci minuti. Poi ci mette due giorni a raccontarlo.»", "Velocità", "Sintesi", "4,1"],
-    ["«Alessio è sempre disponibile. Anche alle 3 di notte. Soprattutto alle 3 di notte.»", "Disponibilità", "Disponibilità", "3,9"]
+    ["«Alessio ha sempre una nuova idea. Anche a metà di quella vecchia. Soprattutto a metà di quella vecchia.»", "Iniziativa", "Iniziativa", "3,9"]
   ],
   "veil": ["Sotto il telo c'è un altro telo. Ti avevo avvisato.", "Ancora? È sempre un telo.", "Ok, sei insistente. Se hai un'idea su cosa possa fare, scrivimi."],
-  "redacted": ["troppo piccolo anche per te", "no", "assolutamente no", "avevo detto non parliamone"],
+  "redacted": ["troppo piccola anche per te", "no", "assolutamente no", "avevo detto non parliamone"],
   "oddsEnd": "Il 100% purtroppo non si può raggiungere: servirebbero infinite idee. Ci sto lavorando.",
   "neighbours": {
     "some": "Cinque vicini svegli. Si stanno già lamentando con CondoMind.",
@@ -336,7 +349,7 @@
     "top": "Più su c'è solo l'antenna.",
     "bottom": "Più giù ci sono le cantine. Meglio di no.",
     "alarms": [
-      "Niente panico: il tecnico sono io. Arrivo stanotte.",
+      "Niente panico: il tecnico sono io. Ecco, forse un po' di panico.",
       "Ho capito, ho capito. Sto facendo il deploy.",
       "Nel dubbio, le scale sono la rotellina del mouse."
     ]
@@ -344,10 +357,9 @@
   "eggs": {
     "count": "Easter egg trovati: {n} su {total}.",
     "toast": "Easter egg {n} di {total}: {name}",
-    "more": "Easter egg in corso: continua, c'è dell'altro",
     "steps": "{n} di {total}",
     "intro": "Ogni finestra spenta è un indizio.",
-    "done": "Tutti! Hai ufficialmente passato più tempo su questo sito di me.",
+    "done": "Tutti! Hai ufficialmente passato più tempo di me su questo sito.",
     "closed": "Finestra {i}: da trovare",
     "list": {
       "scene": [
@@ -379,7 +391,7 @@
         "In Duality c'è un punto in cui le due entità si incontrano."
       ],
       "review": [
-        "Il collega delle 3 di notte",
+        "Spirito d'iniziativa",
         "WeCoach ha letto anche me. Scorri i colleghi."
       ],
       "scraper": [
@@ -392,7 +404,7 @@
       ],
       "redacted": [
         "Ficcanaso",
-        "Le barre nere non sono lì per bellezza. Nessuna delle quattro."
+        "Nel ripostiglio qualche parola è censurata. Prova a sbirciare."
       ],
       "odds": [
         "Quasi 100%",
@@ -402,17 +414,15 @@
         "Falso allarme",
         "L'ascensore ha un pulsante rosso. Una volta non basta."
       ],
-      "here": [
-        "Ci sei già",
-        "Prova a prendere l'ascensore per il piano in cui sei."
-      ],
+      "here": ["Ci sei già","Prova a prendere l'ascensore per il piano in cui sei."],
+      "ends": ["Fine corsa","L'ascensore può salire oltre l'ultimo piano? E scendere sotto il piano terra?"],
       "intercom": [
         "Suonati tutti",
-        "Suona ogni campanello del citofono, tranne il mio. Sì, anche quello del progetto segreto."
+        "Suona i campanelli del citofono."
       ],
       "tab": [
         "Mi sei mancato",
-        "Vai su un'altra scheda, o chiudi la pagina. Poi torna."
+        "Prova ad andartene, e poi torna."
       ]
     }
   },
