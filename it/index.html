@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alessio Cagnin, aspirante indie hacker</title>
+  <meta name="description" content="Ingegnere. Di giorno costruisco agenti AI, di notte i miei progetti. Ricavi finora: zero euro.">
+  <meta name="theme-color" content="#0e2a3b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alessio Cagnin, aspirante indie hacker">
+  <meta property="og:description" content="Ingegnere. Di giorno costruisco agenti AI, di notte i miei progetti. Ricavi finora: zero euro.">
+  <meta property="og:url" content="https://alessiocagnin.github.io/it/">
+  <meta property="og:image" content="https://alessiocagnin.github.io/assets/social-it.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alessiocagnin.github.io/it/">
+  <link rel="alternate" hreflang="en" href="https://alessiocagnin.github.io/">
+  <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
+  <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/main.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="wrap top" aria-label="Principale">
+    <span>Alessio Cagnin</span>
+    <span class="top-links">
+      <a href="https://www.linkedin.com/in/alessio-cagnin" rel="me">LinkedIn</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+    </span>
+  </nav>
+
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Sto provando a fare l'indie hacker.</h1>
+      <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni. Di notte faccio più o meno la stessa cosa, ma gratis.</p>
+      <p>Ricavi finora: 0 €. In compenso dormo meno.</p>
+      <a class="button" href="#projects">Guarda cosa ho combinato</a>
+      <p class="clock" data-clock
+        data-work="Da me sono le {time}, quindi sono al lavoro. Il bello comincia stanotte."
+        data-night="Da me sono le {time}. La finestra accesa è la mia."
+        data-rest="Da me sono le {time}. Risparmio le energie per il turno di notte.">La finestra accesa è la mia.</p>
+    </div>
+
+    <svg class="building" viewBox="0 0 520 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" data-building>
+      <defs>
+        <pattern id="windows" x="40" y="90" width="88" height="104" patternUnits="userSpaceOnUse">
+          <rect x="8" y="14" width="13" height="64" fill="#0b2231"/>
+          <rect x="67" y="14" width="13" height="64" fill="#0b2231"/>
+          <rect x="23" y="14" width="42" height="64" fill="#123246"/>
+          <path d="M44 14v64M23 40h42" stroke="#0b2231" stroke-width="3"/>
+          <rect x="4" y="80" width="80" height="5" fill="#2b5f79"/>
+        </pattern>
+      </defs>
+      <path d="M96 60V8M76 18h40M82 30h28" stroke="#2b5f79" stroke-width="5" fill="none"/>
+      <path d="M380 60V26h46v34" fill="#1d4b63"/>
+      <rect x="26" y="58" width="468" height="16" fill="#2b5f79"/>
+      <rect x="40" y="74" width="440" height="640" fill="#1d4b63"/>
+      <rect x="40" y="90" width="440" height="624" fill="url(#windows)"/>
+      <g data-lights></g>
+      <g class="my-window">
+        <rect x="327" y="208" width="42" height="64" fill="#ffcb47"/>
+        <circle cx="344" cy="238" r="8" fill="#0b2231"/>
+        <path d="M330 272v-8q0-15 14-15t14 15v8z" fill="#0b2231"/>
+        <path d="M353 272l4-15h11v15z" fill="#2b5f79"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main id="projects">
+
+  <section class="band condomind">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>CondoMind</h2>
+        <p class="lead">Un assistente AI per chi amministra condomìni, cioè per chi riceve messaggi sul cortile a mezzanotte.</p>
+        <p>Risponde ai condòmini a qualsiasi ora, chiarisce i dubbi legali citando le norme e trasforma quattro appunti in un verbale presentabile. È in beta, con una demo gratuita e senza registrazione.</p>
+        <p>È il mio progetto più serio. Ha perfino una sezione prezzi.</p>
+        <a class="button" data-check href="https://www.condomind.com">Apri CondoMind</a>
+      </div>
+      <div class="chat" role="img" aria-label="Chat di esempio: alle 23:47 un condòmino chiede del cortile e l'assistente risponde.">
+        <p class="chat-time">23:47</p>
+        <p class="msg in">Scusi l'ora. Fino a che ora i bambini possono giocare a pallone in cortile?</p>
+        <p class="msg out">Buonasera! Fino alle 20, secondo il regolamento.</p>
+        <p class="msg in">E a quelli che stanno giocando adesso chi glielo dice?</p>
+        <p class="msg out">Sono un'AI. In cortile non ci scendo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band subduet">
+    <div class="wrap">
+      <div class="screen" role="img" aria-label="La scena di un film con sottotitoli in italiano e in inglese insieme.">
+        <div class="moon"></div>
+        <div class="hill"></div>
+        <p class="subs"><span>Sono le 3. Ci stai ancora lavorando?</span><span lang="en">It's 3 am. Are you still working on it?</span></p>
+      </div>
+      <div class="split under">
+        <div class="copy">
+          <h2>SubDuet</h2>
+          <p class="lead">Un'estensione per Chrome che mostra i sottotitoli di Prime Video in due lingue insieme.</p>
+        </div>
+        <div class="copy">
+          <p>Per chi sta imparando una lingua, o divide il divano con qualcuno che ne parla un'altra. Se una lingua manca, la traduce gratis direttamente sul tuo computer. Niente account, pubblicità o tracciamento.</p>
+          <p>Google l'ha revisionata e approvata. Per ora è la recensione migliore che ho ricevuto.</p>
+          <a class="button" data-check href="https://chromewebstore.google.com/detail/subduet-dual-subtitles-fo/bjdedbeiklobdgenkacknfnhbnkgkdfe">Aggiungila a Chrome</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band duality">
+    <div class="arena" data-arena>
+      <span class="dot you"></span>
+      <span class="dot echo"></span>
+      <h2>Duality</h2>
+    </div>
+    <div class="wrap split under">
+      <div class="copy">
+        <p class="lead">Un browser game in cui controlli due personaggi, in due dimensioni, con gli stessi tasti.</p>
+        <p class="hint">Muovi il puntatore qui sopra: la tua eco fa il contrario.</p>
+      </div>
+      <div class="copy">
+        <p>Uno sei tu. L'altro è il tuo riflesso, e il modo in cui ti copia cambia a ogni livello. Devi portarli entrambi al loro portale mentre qualcuno ti sta cercando.</p>
+        <p>L'ho creato per la Cursor Vibe Jam 2026. Cuffie consigliate, pazienza obbligatoria.</p>
+        <a class="button" data-check href="https://duality-game-vibejam.vercel.app">Gioca a Duality</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wecoach">
+    <div class="wrap split flip">
+      <div class="review" role="img" aria-label="Esempio: il commento di un collega diventa un punto di forza, un aspetto da migliorare e un punteggio.">
+        <blockquote>«Marco è bravissimo. Ma quando dice che ci guarda dopo, quel dopo non arriva mai.»</blockquote>
+        <dl>
+          <div><dt>Punto di forza</dt><dd>Bravissimo</dd></div>
+          <div><dt>Da migliorare</dt><dd>La definizione di «dopo»</dd></div>
+          <div><dt>Punteggio</dt><dd class="score">3,8</dd></div>
+        </dl>
+      </div>
+      <div class="copy">
+        <h2>WeCoach AI</h2>
+        <p class="lead">Una demo per le risorse umane: i colleghi scrivono quello che pensano e l'AI ne ricava qualcosa di utile.</p>
+        <p>Separa i punti di forza dalle cose su cui lavorare, dà un punteggio a ogni feedback, individua le tendenze e suggerisce dove intervenire.</p>
+        <p>Ci sono già dei dati di esempio, così puoi provarla senza litigare con nessuno.</p>
+        <a class="button" data-check href="https://wecoach-ai.vercel.app">Prova WeCoach AI</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band bench">
+    <div class="wrap">
+      <h2>Ancora in cantiere</h2>
+      <ul class="works">
+        <li>
+          <h3>Un altro browser game</h3>
+          <p>Per ora gira solo sul mio computer, dove ha una community affezionata di un giocatore.</p>
+        </li>
+        <li>
+          <h3>Uno scraper su Apify</h3>
+          <p>Probabilmente lo abbandonerò. Non ho ancora trovato il momento giusto per dirglielo.</p>
+        </li>
+        <li>
+          <h3>Il prossimo grande progetto</h3>
+          <p>Nuovo di zecca, parte appena trovo l'idea giusta. Tutto il resto è pronto, soprattutto l'entusiasmo.</p>
+        </li>
+      </ul>
+
+      <div class="split hidden-stuff">
+        <div class="copy">
+          <h2>E poi ci sono gli altri</h2>
+          <p class="lead">Qui non c'è proprio tutto. Alcuni progetti sono troppo piccoli per essere pubblici. Di altri, semplicemente, mi vergogno.</p>
+          <p>Non dirò quali sono quali.</p>
+        </div>
+        <ul class="redacted">
+          <li><span class="bar" style="width:46%"></span>troppo piccolo</li>
+          <li><span class="bar" style="width:62%"></span>mi vergogno</li>
+          <li><span class="bar" style="width:34%"></span>mi vergogno molto</li>
+          <li><span class="bar" style="width:54%"></span>non parliamone</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band odds">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Prima o poi una funzionerà</h2>
+        <p class="lead">Ho un backlog di idee sterminato, quindi confido nella legge dei grandi numeri.</p>
+        <p>Da ingegnere so che la legge non dice proprio questo. Ma diamo a ogni idea l'1% di probabilità di successo, che è già generoso, e facciamo due conti.</p>
+      </div>
+      <div class="calc">
+        <output class="big" for="ideas" data-odds>50%</output>
+        <p>di probabilità che almeno una funzioni</p>
+        <label for="ideas">dopo averne provate <strong data-count>69</strong></label>
+        <input id="ideas" type="range" min="1" max="460" value="69">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="morning">
+  <div class="wrap">
+    <h2>È mattina. Mi tocca il lavoro vero.</h2>
+    <p class="lead">Se vuoi parlare di AI, di progetti o di come si arriva al primo euro, mi trovi su LinkedIn.</p>
+    <a class="button" href="https://www.linkedin.com/in/alessio-cagnin" rel="me">Scrivimi su LinkedIn</a>
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+</footer>
+
+</body>
+</html>
