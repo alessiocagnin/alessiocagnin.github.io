@@ -3,7 +3,7 @@ name: Check links
 # Opens an issue when a project link breaks and closes it once everything works again.
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 7 * * *'
   workflow_dispatch:
 
 permissions:
