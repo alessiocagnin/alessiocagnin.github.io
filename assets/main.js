@@ -507,6 +507,7 @@ const bellsRung = new Set();
 document.querySelectorAll('[data-bell]').forEach((bell, index) => {
   bell.addEventListener('click', () => {
     $('[data-intercom]').textContent = texts.bells[index];
+    bell.classList.add('rung');
     foundEgg('intercom', bellsRung.add(index).size);
   });
 });
