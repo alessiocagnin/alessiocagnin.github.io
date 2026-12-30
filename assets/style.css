@@ -292,7 +292,8 @@ h2.smaller { font-size: clamp(2.3rem, 4.2vw, 3.75rem); }
 .bench { --paper: #ffd2c4; --ink: #41141f; }
 .storage { --paper: #cdbdf4; --ink: #251541; }
 .works { margin-top: 3rem; border-top: 3px solid; }
-.works li { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem clamp(2.5rem, 6vw, 6rem); align-items: center; padding: 1.75rem 0; border-bottom: 1px solid; }
+.works li { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem clamp(2.5rem, 6vw, 6rem); align-items: center; padding: 1.15rem 0; border-bottom: 1px solid; }
+.works a { color: inherit; font-weight: 600; text-underline-offset: .2em; }
 .works h3 { font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.2; font-weight: 700; }
 .veil { display: block; width: 100%; padding: 0; border: 0; background: none; }
 .veil svg { display: block; width: 100%; max-height: 23rem; overflow: visible; }
