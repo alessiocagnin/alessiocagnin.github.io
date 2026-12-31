@@ -176,11 +176,68 @@ const finales = {
       move(bar, { rotate: ['0deg', '13deg', '5deg', '10deg', '8deg', '8deg', '0deg'] }, { duration: 1800, delay: 300 + i * 140 });
     });
   },
-  // 99% stretches as far as it can to reach 100.
+  // The point runs off towards infinity, one 9 at a time. Then it tries a shortcut, and 100% dodges it.
   odds() {
-    const number = $('[data-odds]');
+    if (reducedMotion) return;
+    const [plot, dot, number, count] = ['.plot', '[data-curve-dot]', '[data-odds]', '[data-count]'].map($);
+    const run = 2000;
+    const away = page.clientWidth - plot.getBoundingClientRect().right + 20;
+    const tail = document.createElement('span');
+    tail.className = 'curve-tail';
+    tail.style.cssText = `top: ${dot.style.top}; width: ${away}px`;
+    plot.append(tail);
+    number.setAttribute('aria-live', 'off');
     number.style.transformOrigin = '50% 100%';
-    move(number, { scale: ['1 1', '1 1.22', '1.02 1.25', '1 1.21', '1.02 1.26', '1.06 .7', '1 1.06', '1 1'] }, { duration: 1900 });
+
+    // The decimals are small, and the whole number shrinks if it gets wider than the chart.
+    const separator = page.lang === 'it' ? ',' : '.';
+    const small = (text, size) => `<span style="font-size: ${size.toFixed(3)}em">${text}</span>`;
+    function showNines(amount) {
+      let nines = small(separator, 0.24 * Math.min(1, amount));
+      for (let i = 0; i < amount; i++) nines += small('9', 0.24 * Math.min(1, amount - i));
+      number.innerHTML = `<span class="nines">99${nines}%</span>`;
+      const line = number.firstChild;
+      line.style.scale = Math.min(1, plot.clientWidth / line.offsetWidth);
+      count.textContent = Math.max(slider.max, Math.ceil(Math.log(10 ** -(amount + 2)) / Math.log(0.99)));
+    }
+    const progress = (time, from, to) => Math.min(1, Math.max(0, (time - from) / (to - from)));
+    let start;
+    let frame = requestAnimationFrame(function step(now) {
+      start ??= now;
+      const time = now - start;
+      if (time >= run) {
+        number.textContent = '99%';
+        count.textContent = slider.max;
+        return;
+      }
+      showNines(10 * (progress(time, 100, 1150) - progress(time, 1300, 1850)));
+      frame = requestAnimationFrame(step);
+    });
+
+    const there = (from, to) => [{ ...from, easing: 'cubic-bezier(.5, 0, .9, .6)' }, { ...to, offset: 0.4 }, { ...to, offset: 0.64, easing: 'cubic-bezier(.1, .5, .3, 1)' }, from];
+    const smooth = (frames) => frames.map((step) => ({ easing: 'ease-in-out', ...step }));
+    const jump = { duration: 2100, delay: run, easing: 'linear' };
+    const unit = 100 / plot.clientHeight;
+    const dodge = (px) => smooth([{ translate: '0 0' }, { translate: '0 0', offset: 0.09 }, { translate: `0 ${-30 * px}px`, offset: 0.2 }, { translate: `0 ${-28 * px}px`, offset: 0.4 }, { translate: `0 ${-64 * px}px`, offset: 0.53 }, { translate: `0 ${-61 * px}px`, offset: 0.7 }, { translate: '0 0', offset: 0.9 }, { translate: '0 0' }]);
+    const moves = [
+      move(dot, there({ translate: '0 0' }, { translate: `${away}px 0` }), { duration: run, easing: 'linear' }),
+      move(tail, there({ scale: '0 1' }, { scale: '1 1' }), { duration: run, easing: 'linear', fill: 'both' }),
+      move($('[data-curve-guide]'), [{ opacity: 0 }, { opacity: 0, offset: 0.95 }, { opacity: 1 }], { duration: run + jump.duration, easing: 'linear' }),
+      move(dot, smooth([{ translate: '0 0' }, { translate: '0 5px', offset: 0.07 }, { translate: '0 -20px', offset: 0.2 }, { translate: '0 -2px', offset: 0.36 }, { translate: '0 -50px', offset: 0.53 }, { translate: '0 -46px', offset: 0.66 }, { translate: '0 0', offset: 0.85 }, { translate: '0 0' }]), jump),
+      move($('.plot .limit'), dodge(unit), jump),
+      move($('.plot .y'), dodge(1), jump),
+      move($('.calc label'), smooth([{ translate: '0 0' }, { translate: '0 0', offset: 0.43 }, { translate: '0 -32px', offset: 0.53 }, { translate: '0 -29px', offset: 0.7 }, { translate: '0 0', offset: 0.9 }, { translate: '0 0' }]), jump),
+      move(number, smooth([{ translate: '0 0', scale: '1 1' }, { translate: '0 0', scale: '1 1', offset: 0.44 }, { translate: '0 -30px', scale: '1.08 .68', offset: 0.54 }, { translate: '0 -27px', scale: '1.05 .76', offset: 0.7 }, { translate: '0 0', scale: '.98 1.06', offset: 0.88 }, { translate: '0 0', scale: '1 1' }]), jump),
+    ];
+    // Moving the slider in the meantime puts everything back in place.
+    stopOdds = () => {
+      cancelAnimationFrame(frame);
+      moves.forEach((animation) => animation.cancel());
+      tail.remove();
+      number.removeAttribute('aria-live');
+      stopOdds = undefined;
+    };
+    moves.at(-1).onfinish = () => { stopOdds?.(); };
   },
   // The whole lift rattles.
   alarm() {
@@ -496,7 +553,9 @@ function curveUpTo(ideas) {
   return path;
 }
 $('[data-curve-line]').setAttribute('d', curveUpTo(Number(slider.max)));
+let stopOdds;
 function updateOdds() {
+  stopOdds?.();
   const ideas = Number(slider.value);
   $('[data-odds]').textContent = `${Math.min(99, Math.round(oddsOf(ideas)))}%`;
   $('[data-count]').textContent = ideas;
