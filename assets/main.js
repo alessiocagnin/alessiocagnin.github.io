@@ -179,7 +179,7 @@ const finales = {
   // 99% stretches as far as it can to reach 100.
   odds() {
     const number = $('[data-odds]');
-    number.style.transformOrigin = '0 100%';
+    number.style.transformOrigin = '50% 100%';
     move(number, { scale: ['1 1', '1 1.22', '1.02 1.25', '1 1.21', '1.02 1.26', '1.06 .7', '1 1.06', '1 1'] }, { duration: 1900 });
   },
   // The whole lift rattles.
@@ -260,33 +260,34 @@ try {
   // See above.
 }
 
-// Hero: what an indie hacker is. Shown while hovering, or until the next click.
-const term = $('[data-term]');
-let termHovered = false;
-let termPinned = false;
-function showDefinition() {
-  const open = termHovered || termPinned;
-  $('[data-definition]').hidden = !open;
-  term.setAttribute('aria-expanded', open);
-}
-for (const type of ['pointerenter', 'pointerleave']) {
-  term.addEventListener(type, ({ pointerType }) => {
-    termHovered = type === 'pointerenter' && pointerType === 'mouse';
-    showDefinition();
+// Dictionary entries: shown while hovering a term, or until the next click.
+for (const term of document.querySelectorAll('[data-term]')) {
+  const definition = document.getElementById(term.getAttribute('aria-controls'));
+  let hovered = false;
+  let pinned = false;
+  const show = () => {
+    definition.hidden = !(hovered || pinned);
+    term.setAttribute('aria-expanded', hovered || pinned);
+  };
+  for (const type of ['pointerenter', 'pointerleave']) {
+    term.addEventListener(type, ({ pointerType }) => {
+      hovered = type === 'pointerenter' && pointerType === 'mouse';
+      show();
+    });
+  }
+  document.addEventListener('click', ({ target }) => {
+    pinned = target === term && !pinned;
+    show();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hovered = pinned = false;
+    else if (event.target === term && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      pinned = !pinned;
+    } else return;
+    show();
   });
 }
-document.addEventListener('click', ({ target }) => {
-  termPinned = target === term && !termPinned;
-  showDefinition();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') termHovered = termPinned = false;
-  else if (event.target === term && (event.key === 'Enter' || event.key === ' ')) {
-    event.preventDefault();
-    termPinned = !termPinned;
-  } else return;
-  showDefinition();
-});
 
 // Hero: the scene follows the time in Italy until the visitor changes it.
 const clock = $('[data-clock]');
@@ -486,13 +487,23 @@ $('[data-scraper]').addEventListener('click', () => {
   foundEgg('scraper', scraperStep);
 });
 
-// Odds: probability that at least one of n ideas works, at 1% each.
+// Odds: probability that at least one of n ideas works, at 1% each. The slider is the x axis of the chart.
 const slider = $('#ideas');
+const oddsOf = (ideas) => (1 - 0.99 ** ideas) * 100;
+function curveUpTo(ideas) {
+  let path = 'M0 ' + (100 - oddsOf(1));
+  for (let n = 2; n <= ideas; n++) path += `L${n - 1} ${(100 - oddsOf(n)).toFixed(2)}`;
+  return path;
+}
+$('[data-curve-line]').setAttribute('d', curveUpTo(Number(slider.max)));
 function updateOdds() {
   const ideas = Number(slider.value);
-  $('[data-odds]').textContent = `${Math.min(99, Math.round((1 - 0.99 ** ideas) * 100))}%`;
+  $('[data-odds]').textContent = `${Math.min(99, Math.round(oddsOf(ideas)))}%`;
   $('[data-count]').textContent = ideas;
-  slider.style.setProperty('--fill', (ideas - slider.min) / (slider.max - slider.min));
+  const fill = (ideas - slider.min) / (slider.max - slider.min);
+  $('[data-curve-guide]').setAttribute('d', `M0 ${100 - oddsOf(ideas)}H${ideas - 1}V100`);
+  $('[data-curve-dot]').style.left = `${fill * 100}%`;
+  $('[data-curve-dot]').style.top = `${100 - oddsOf(ideas)}%`;
   const note = slider.value === slider.max ? texts.oddsEnd : '';
   if ($('[data-odds-note]').textContent !== note) setText($('[data-odds-note]'), note);
 }
@@ -597,10 +608,24 @@ updateFloor();
 addEventListener('scroll', updateFloor, { passive: true });
 addEventListener('resize', updateFloor);
 
+// Last update: GitHub Pages dates the page at every publication, so it follows the last commit.
+const published = new Date(document.lastModified);
+if (!Number.isNaN(published.getTime())) {
+  const time = $('[data-updated] time');
+  time.dateTime = published.toISOString();
+  time.textContent = new Intl.DateTimeFormat(page.lang === 'it' ? 'it-IT' : 'en-GB', { dateStyle: 'long', timeZone: 'Europe/Rome' }).format(published);
+  $('[data-updated]').hidden = false;
+}
+
 // The tab misses you.
 const pageTitle = document.title;
+const icon = $('link[rel="icon"]');
+const pageIcon = icon.href;
+const awayIcon = pageIcon.replace('favicon.svg', 'favicon-away.svg');
+new Image().src = awayIcon;
 document.addEventListener('visibilitychange', () => {
   document.title = document.hidden ? texts.awayTitle : pageTitle;
+  icon.href = document.hidden ? awayIcon : pageIcon;
   if (!document.hidden) foundEgg('tab');
 });
 

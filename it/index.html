@@ -15,10 +15,10 @@
   <link rel="alternate" hreflang="en" href="https://alessiocagnin.github.io/">
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../assets/style.css?v=19">
-  <script src="../assets/scene.js?v=19"></script>
-  <script src="../assets/main.js?v=19" defer></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=27">
+  <link rel="stylesheet" href="../assets/style.css?v=27">
+  <script src="../assets/scene.js?v=27"></script>
+  <script src="../assets/main.js?v=27" defer></script>
 </head>
 <body>
 
@@ -37,7 +37,7 @@
       <div class="intro">
         <p class="lead">Sono Alessio, ingegnere. Di giorno costruisco agenti AI, tool e automazioni per lavoro. Di notte faccio più o meno la stessa cosa, ma per conto mio.</p>
         <p>Finora ci ho guadagnato qualcosina. Soprattutto occhiaie.</p>
-        <div class="definition" id="definition" role="note" data-definition hidden>
+        <div class="definition" id="definition" role="note" hidden>
           <p><strong>indie hacker</strong> <em>sostantivo</em></p>
           <p>Chi crea e lancia prodotti digitali da solo, senza investitori, sperando che un giorno bastino a pagare le bollette.</p>
           <p class="related"><em>Sinonimi:</em> ottimista, tuttofare.<br><em>Contrari:</em> weekend libero, business plan.</p>
@@ -248,14 +248,27 @@
     <div class="wrap split">
       <div class="copy">
         <h2>Prima o poi una funzionerà</h2>
-        <p class="lead">Ho un backlog di idee sterminato, quindi confido nella legge dei grandi numeri.</p>
-        <p>Da ingegnere so che la legge non dice proprio questo. Ma diamo a ogni idea l'1% di probabilità di successo, che è già generoso, e facciamo due conti.</p>
+        <p class="lead">Ho un backlog di idee sterminato, quindi confido nella <span class="term" role="button" tabindex="0" aria-expanded="false" aria-controls="law" data-term>legge dei grandi numeri</span>.</p>
+        <div class="intro">
+          <p>Se assumiamo che ogni idea abbia l'1% di probabilità di successo, il teorema garantisce che dopo una settantina di tentativi le probabilità sono dalla nostra parte.</p>
+          <p>Il mio prof di Analisi 2 forse avrebbe qualcosa da ridire. Nel dubbio, spero che non passi mai di qua.</p>
+          <div class="definition loose" id="law" role="note" hidden>
+            <p><strong>legge dei grandi numeri</strong> <em>teorema</em></p>
+            <p>Più volte si ripete un esperimento, più la media dei risultati si avvicina al valore atteso.</p>
+            <p>Tradotto: se mediamente una singola idea ha una piccola probabilità di funzionare, provarne tante rende quasi certo che prima o poi almeno una funzioni.</p>
+          </div>
+        </div>
       </div>
       <div class="calc">
         <output class="big" for="ideas" data-odds>51%</output>
-        <p>di probabilità che almeno una funzioni</p>
-        <label for="ideas">dopo averne provate <strong data-count>70</strong></label>
+        <label for="ideas">di probabilità che almeno una funzioni,<br>dopo averne provate <strong data-count>70</strong></label>
+        <div class="plot" aria-hidden="true">
+          <svg viewBox="0 0 459 100" preserveAspectRatio="none"><path class="grid" d="M0 50H459"/><path class="limit" d="M0 0H459"/><path class="guide" data-curve-guide/><path class="curve" data-curve-line/></svg>
+          <span class="y" style="top:0">100%</span><span class="y" style="top:50%">50%</span><span class="y" style="top:100%">0%</span>
+          <span class="curve-dot" data-curve-dot></span>
+        </div>
         <input id="ideas" type="range" autocomplete="off" min="1" max="460" value="70">
+        <div class="x" aria-hidden="true"><span style="left:0.00%">1</span><span style="left:21.57%">100</span><span style="left:43.36%">200</span><span style="left:65.14%">300</span><span style="left:86.93%">400</span></div>
         <p class="odds-note" data-odds-note aria-live="polite"></p>
       </div>
     </div>
@@ -289,6 +302,7 @@
       </ul>
     </div>
   </div>
+  <p class="updated wrap" data-updated hidden>Ultimo aggiornamento: <time></time></p>
 </footer>
 
 <script type="application/json" id="texts">
@@ -296,7 +310,7 @@
   "clock": {
     "time": "Da me sono le {h}:{m}.",
     "timeOne": "Da me è l'1:{m}.",
-    "breakfast": "Caffè, poi altro caffè, poi lavoro.",
+    "breakfast": "A quest'ora non connetto ancora. Riprova più tardi.",
     "work": "Sono al lavoro. Il bello comincia stanotte.",
     "lunch": "Pausa pranzo. Ufficialmente non sto pensando a un nuovo progetto.",
     "away": "Risparmio le energie per il turno di notte.",
@@ -328,7 +342,7 @@
   ],
   "veil": ["Sotto il telo c'è un altro telo. Ti avevo avvisato.", "Ancora? È sempre un telo.", "Ok, sei insistente. Il prossimo telo lo fisso con i chiodi."],
   "redacted": ["troppo piccola anche per te", "no", "assolutamente no", "avevo detto non parliamone"],
-  "oddsEnd": "Il 100% purtroppo non si può raggiungere: servirebbero infinite idee. Ci sto lavorando.",
+  "oddsEnd": "Il 100% purtroppo non si può raggiungere: servirebbero infinite idee\u00a0– nel senso matematico del termine.\n(Sono comunque sulla buona strada)",
   "neighbours": {
     "some": "Cinque vicini svegli. Si stanno già lamentando con CondoMind.",
     "all": "Troppo rumore: si è svegliato tutto il palazzo. Assemblea straordinaria tra dieci minuti."
@@ -440,7 +454,7 @@
       ]
     }
   },
-  "awayTitle": "Torna, ho lasciato la luce accesa"
+  "awayTitle": "Torna, si è rotto tutto"
 }
 </script>
 

@@ -15,10 +15,10 @@
   <link rel="alternate" hreflang="en" href="https://alessiocagnin.github.io/">
   <link rel="alternate" hreflang="it" href="https://alessiocagnin.github.io/it/">
   <link rel="alternate" hreflang="x-default" href="https://alessiocagnin.github.io/">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=19">
-  <script src="assets/scene.js?v=19"></script>
-  <script src="assets/main.js?v=19" defer></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=27">
+  <link rel="stylesheet" href="assets/style.css?v=27">
+  <script src="assets/scene.js?v=27"></script>
+  <script src="assets/main.js?v=27" defer></script>
 </head>
 <body>
 
@@ -37,7 +37,7 @@
       <div class="intro">
         <p class="lead">I'm Alessio, an Italian engineer. By day I build AI agents, tools and automations for work. By night I do pretty much the same thing, but for myself.</p>
         <p>So far I've earned a little something from it. Mostly dark circles.</p>
-        <div class="definition" id="definition" role="note" data-definition hidden>
+        <div class="definition" id="definition" role="note" hidden>
           <p><strong>indie hacker</strong> <em>noun</em></p>
           <p>Someone who builds and launches digital products on their own, without investors, hoping they'll pay the bills one day.</p>
           <p class="related"><em>Synonyms:</em> optimist, one-person band.<br><em>Antonyms:</em> free weekend, business plan.</p>
@@ -248,14 +248,27 @@
     <div class="wrap split">
       <div class="copy">
         <h2>Sooner or later, one will work</h2>
-        <p class="lead">My backlog of ideas is endless, so I'm counting on the law of large numbers.</p>
-        <p>As an engineer I know that's not exactly what the law says. But let's give each idea a 1% chance of success, which is generous, and do the maths.</p>
+        <p class="lead">My backlog of ideas is endless, so I'm counting on the <span class="term" role="button" tabindex="0" aria-expanded="false" aria-controls="law" data-term>law of large numbers</span>.</p>
+        <div class="intro">
+          <p>If we assume each idea has a 1% chance of success, the theorem guarantees that after seventy tries or so, the odds are on our side.</p>
+          <p>My calculus professor might have something to say about that. Just in case, I hope he never comes by.</p>
+          <div class="definition loose" id="law" role="note" hidden>
+            <p><strong>law of large numbers</strong> <em>theorem</em></p>
+            <p>The more times an experiment is repeated, the closer the average of the results gets to the expected value.</p>
+            <p>In plain terms: if a single idea has, on average, a small chance of working, trying lots of them makes it almost certain that sooner or later at least one will.</p>
+          </div>
+        </div>
       </div>
       <div class="calc">
         <output class="big" for="ideas" data-odds>51%</output>
-        <p>chance that at least one works out</p>
-        <label for="ideas">after trying <strong data-count>70</strong> ideas</label>
+        <label for="ideas">chance that at least one works out,<br>after trying <strong data-count>70</strong></label>
+        <div class="plot" aria-hidden="true">
+          <svg viewBox="0 0 459 100" preserveAspectRatio="none"><path class="grid" d="M0 50H459"/><path class="limit" d="M0 0H459"/><path class="guide" data-curve-guide/><path class="curve" data-curve-line/></svg>
+          <span class="y" style="top:0">100%</span><span class="y" style="top:50%">50%</span><span class="y" style="top:100%">0%</span>
+          <span class="curve-dot" data-curve-dot></span>
+        </div>
         <input id="ideas" type="range" autocomplete="off" min="1" max="460" value="70">
+        <div class="x" aria-hidden="true"><span style="left:0.00%">1</span><span style="left:21.57%">100</span><span style="left:43.36%">200</span><span style="left:65.14%">300</span><span style="left:86.93%">400</span></div>
         <p class="odds-note" data-odds-note aria-live="polite"></p>
       </div>
     </div>
@@ -289,6 +302,7 @@
       </ul>
     </div>
   </div>
+  <p class="updated wrap" data-updated hidden>Last updated: <time></time></p>
 </footer>
 
 <script type="application/json" id="texts">
@@ -296,7 +310,7 @@
   "clock": {
     "time": "It's {h}:{m} here.",
     "timeOne": "It's {h}:{m} here.",
-    "breakfast": "Coffee, then more coffee, then work.",
+    "breakfast": "Still connecting. Please try again later.",
     "work": "I'm at my day job. The good stuff starts tonight.",
     "lunch": "Lunch break. Officially, I'm not thinking about a new project.",
     "away": "I'm saving energy for the night shift.",
@@ -328,7 +342,7 @@
   ],
   "veil": ["There's another sheet under the sheet. I did warn you.", "Again? Still a sheet.", "OK, you're persistent. I'm nailing the next sheet down."],
   "redacted": ["too small even for you", "no", "absolutely not", "I said let's not"],
-  "oddsEnd": "Sadly, 100% is out of reach: it would take infinite ideas. I'm working on it.",
+  "oddsEnd": "Sadly, 100% is out of reach: it would take infinitely many ideas\u00a0– in the mathematical sense.\n(I'm well on my way, though)",
   "neighbours": {
     "some": "Five neighbours awake. They're already complaining to CondoMind.",
     "all": "Too much noise: the whole building is up. Emergency residents' meeting in ten minutes."
@@ -440,7 +454,7 @@
       ]
     }
   },
-  "awayTitle": "Come back, I left the light on"
+  "awayTitle": "Come back, everything broke"
 }
 </script>
 
