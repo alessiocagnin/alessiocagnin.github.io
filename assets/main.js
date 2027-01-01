@@ -356,11 +356,12 @@ function notice(text) {
   noticeUntil = Date.now() + 8000;
 }
 
-function clockMode({ hour, weekend }) {
+function clockMode({ hour, weekend, holiday }) {
   if (hour < 4) return 'late';
   if (hour < 7) return 'asleep';
   if (hour >= 21) return 'night';
   if (hour >= 19) return 'evening';
+  if (holiday) return 'holiday';
   if (weekend) return 'weekend';
   if (hour < 9) return 'breakfast';
   if (hour === 13) return 'lunch';
@@ -370,14 +371,15 @@ function updateScene() {
   if (!manualScene && Date.now() > noticeUntil) {
     const now = italianTime();
     const time = texts.clock[now.hour === 1 ? 'timeOne' : 'time'];
-    page.dataset.scene = now.scene;
+    setScene(now.scene, now.light);
     clock.textContent = `${time.replace('{h}', now.paddedHour).replace('{m}', now.minute)} ${texts.clock[clockMode(now)]}`;
   }
 }
 function toggleScene() {
+  const now = italianTime();
   const next = page.dataset.scene === 'day' ? 'night' : 'day';
-  manualScene = next !== italianTime().scene;
-  page.dataset.scene = next;
+  manualScene = next !== now.scene;
+  setScene(next, now.light);
   if (manualScene) clock.textContent = texts.clock[next === 'day' ? 'previewDay' : 'previewNight'];
   noticeUntil = 0;
   updateScene();
